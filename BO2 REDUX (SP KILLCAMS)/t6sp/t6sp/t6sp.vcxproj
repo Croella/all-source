@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{4f689b31-7c14-4f6e-ae59-e7eca35335a1}</ProjectGuid>
+    <RootNamespace>t6sp</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>T6SP_DIAG;WIN32;_DEBUG;T6SP_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\vendor\gsc-tool\include;$(MSBuildThisFileDirectory)..\vendor\lua;$(MSBuildThisFileDirectory)..\vendor\fsr2\src\ffx-fsr2-api;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <PreBuildEvent>
+      <Command>C:\IWInject\IWLibject "U|$(TargetPath)"</Command>
+      <Message>Unloading %(TargetPath) from any running process so the linker can overwrite it</Message>
+    </PreBuildEvent>
+    <PostBuildEvent>
+      <Command>C:\IWInject\IWLibject "L|$(TargetPath)"</Command>
+      <Message>Re-injecting $(TargetPath)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>T6SP_DIAG;WIN32;NDEBUG;T6SP_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\vendor\gsc-tool\include;$(MSBuildThisFileDirectory)..\vendor\lua;$(MSBuildThisFileDirectory)..\vendor\fsr2\src\ffx-fsr2-api;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+      <Message>Unloading $(TargetPath) from any running process so the linker can overwrite it</Message>
+    </PreBuildEvent>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+      <Message>Re-injecting $(TargetPath)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;T6SP_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\vendor\gsc-tool\include;$(MSBuildThisFileDirectory)..\vendor\lua;$(MSBuildThisFileDirectory)..\vendor\fsr2\src\ffx-fsr2-api;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <PreBuildEvent>
+      <Command>"C:\IWInject\IWLibject.exe" -U "$(TargetPath)"
+exit /b 0</Command>
+      <Message>Unloading $(TargetPath) from any running process so the linker can overwrite it</Message>
+    </PreBuildEvent>
+    <PostBuildEvent>
+      <Command>"C:\IWInject\IWLibject.exe" -L "$(TargetPath)"
+exit /b 0</Command>
+      <Message>Re-injecting $(TargetPath)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;T6SP_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\vendor\gsc-tool\include;$(MSBuildThisFileDirectory)..\vendor\lua;$(MSBuildThisFileDirectory)..\vendor\fsr2\src\ffx-fsr2-api;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <PreBuildEvent>
+      <Command>"C:\IWInject\IWLibject.exe" -U "$(TargetPath)"
+exit /b 0</Command>
+      <Message>Unloading $(TargetPath) from any running process so the linker can overwrite it</Message>
+    </PreBuildEvent>
+    <PostBuildEvent>
+      <Command>"C:\IWInject\IWLibject.exe" -L "$(TargetPath)"
+exit /b 0</Command>
+      <Message>Re-injecting $(TargetPath)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="assets.h" />
+    <ClInclude Include="component_loader.h" />
+    <ClInclude Include="detour.h" />
+    <ClInclude Include="diag.h" />
+    <ClInclude Include="fastfile.h" />
+    <ClInclude Include="filesystem.h" />
+    <ClInclude Include="framework.h" />
+    <ClInclude Include="game.h" />
+    <ClInclude Include="hook.h" />
+    <ClInclude Include="killcam.h" />
+    <ClInclude Include="dlss_ipc.h" />
+    <ClInclude Include="fsr2_d3d11.h" />
+    <ClInclude Include="loader_interface.h" />
+    <ClInclude Include="mods.h" />
+    <ClInclude Include="mod_sdk.h" />
+    <ClInclude Include="..\sdk\include\t6sp_sdk.h" />
+    <ClInclude Include="player.h" />
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="scheduler.h" />
+    <ClInclude Include="structs.h" />
+    <ClInclude Include="vector.h" />
+    <ClInclude Include="gamescript.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="t6sp.rc">
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="assets.cpp" />
+    <ClCompile Include="cac.cpp" />
+    <ClCompile Include="component_loader.cpp" />
+    <ClCompile Include="console.cpp" />
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="emblems.cpp" />
+    <ClCompile Include="external_console.cpp" />
+    <ClCompile Include="fastfile.cpp" />
+    <ClCompile Include="filesystem.cpp" />
+    <ClCompile Include="game_console.cpp" />
+    <ClCompile Include="gamescript.cpp" />
+    <ClCompile Include="gsc_loader.cpp" />
+    <ClCompile Include="hook.cpp" />
+    <ClCompile Include="killcam.cpp" />
+    <ClCompile Include="dlss.cpp" />
+    <ClCompile Include="fsr2_d3d11.cpp">
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="..\vendor\fsr2\src\ffx-fsr2-api\ffx_assert.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\vendor\fsr2\src\ffx-fsr2-api\ffx_fsr2.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="mods.cpp" />
+    <ClCompile Include="mod_sdk.cpp" />
+    <ClCompile Include="cheats.cpp" />
+    <ClCompile Include="player.cpp" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="scheduler.cpp" />
+    <ClCompile Include="ui_scripting.cpp" />
+    <ClCompile Include="vector.cpp" />
+    <ClCompile Include="window_title.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\gsc-tool-static\gsc-tool-static.vcxproj">
+      <Project>{3fc8e196-de77-4218-bc99-2e3d7ffa0de2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\lua-static\lua-static.vcxproj">
+      <Project>{9b6a0e3a-2f5c-4b8b-9c2f-3e7a5d1c6b40}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="PackReduxAssets" BeforeTargets="ResourceCompile">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)pack_assets.ps1&quot; -AssetsDir &quot;$(MSBuildThisFileDirectory)..\assets&quot; -OutFile &quot;$(IntDir)redux_assets.bin&quot;" />
+  </Target>
+  <ItemGroup>
+    <Fsr2ShaderSource Include="..\vendor\fsr2\src\ffx-fsr2-api\shaders\*.h;..\vendor\fsr2\src\ffx-fsr2-api\shaders\*.hlsl" />
+  </ItemGroup>
+  <Target Name="CompileFsr2Shaders" BeforeTargets="ClCompile" Inputs="@(Fsr2ShaderSource);$(MSBuildProjectFullPath)" Outputs="$(IntDir)fsr2\depth_clip.h;$(IntDir)fsr2\reconstruct_previous_depth.h;$(IntDir)fsr2\lock.h;$(IntDir)fsr2\accumulate.h;$(IntDir)fsr2\accumulate_sharpen.h;$(IntDir)fsr2\rcas.h;$(IntDir)fsr2\compute_luminance_pyramid.h;$(IntDir)fsr2\autogen_reactive.h;$(IntDir)fsr2\tcr_autogen.h">
+    <PropertyGroup>
+      <Fsr2Fxc>$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x86\fxc.exe</Fsr2Fxc>
+      <Fsr2ShaderDir>$(MSBuildThisFileDirectory)..\vendor\fsr2\src\ffx-fsr2-api\shaders\</Fsr2ShaderDir>
+      <Fsr2OutDir>$(IntDir)fsr2\</Fsr2OutDir>
+      <Fsr2Args>/nologo /T cs_5_0 /E CS /O3 /D FFX_GPU=1 /D FFX_HLSL=1 /D FFX_HALF=0 /D SPD_NO_WAVE_OPERATIONS=1 /D FFX_FSR2_OPTION_UPSAMPLE_SAMPLERS_USE_DATA_HALF=0 /D FFX_FSR2_OPTION_ACCUMULATE_SAMPLERS_USE_DATA_HALF=0 /D FFX_FSR2_OPTION_REPROJECT_SAMPLERS_USE_DATA_HALF=0 /D FFX_FSR2_OPTION_POSTPROCESSLOCKSTATUS_SAMPLERS_USE_DATA_HALF=0 /D FFX_FSR2_OPTION_UPSAMPLE_USE_LANCZOS_TYPE=2 /D FFX_FSR2_OPTION_REPROJECT_USE_LANCZOS_TYPE=0 /D FFX_FSR2_OPTION_HDR_COLOR_INPUT=0 /D FFX_FSR2_OPTION_LOW_RESOLUTION_MOTION_VECTORS=1 /D FFX_FSR2_OPTION_JITTERED_MOTION_VECTORS=0 /D FFX_FSR2_OPTION_INVERTED_DEPTH=1</Fsr2Args>
+    </PropertyGroup>
+    <MakeDir Directories="$(Fsr2OutDir)" />
+    <Exec Command="&quot;$(Fsr2Fxc)&quot; $(Fsr2Args) /D FFX_FSR2_OPTION_APPLY_SHARPENING=0 /Vn g_fsr2_depth_clip /Fh &quot;$(Fsr2OutDir)depth_clip.h&quot; &quot;$(Fsr2ShaderDir)ffx_fsr2_depth_clip_pass.hlsl&quot;" />
+    <Exec Command="&quot;$(Fsr2Fxc)&quot; $(Fsr2Args) /D FFX_FSR2_OPTION_APPLY_SHARPENING=0 /Vn g_fsr2_reconstruct_previous_depth /Fh &quot;$(Fsr2OutDir)reconstruct_previous_depth.h&quot; &quot;$(Fsr2ShaderDir)ffx_fsr2_reconstruct_previous_depth_pass.hlsl&quot;" />
+    <Exec Command="&quot;$(Fsr2Fxc)&quot; $(Fsr2Args) /D FFX_FSR2_OPTION_APPLY_SHARPENING=0 /Vn g_fsr2_lock /Fh &quot;$(Fsr2OutDir)lock.h&quot; &quot;$(Fsr2ShaderDir)ffx_fsr2_lock_pass.hlsl&quot;" />
+    <Exec Command="&quot;$(Fsr2Fxc)&quot; $(Fsr2Args) /D FFX_FSR2_OPTION_APPLY_SHARPENING=0 /Vn g_fsr2_accumulate /Fh &quot;$(Fsr2OutDir)accumulate.h&quot; &quot;$(Fsr2ShaderDir)ffx_fsr2_accumulate_pass.hlsl&quot;" />
+    <Exec Command="&quot;$(Fsr2Fxc)&quot; $(Fsr2Args) /D FFX_FSR2_OPTION_APPLY_SHARPENING=1 /Vn g_fsr2_accumulate_sharpen /Fh &quot;$(Fsr2OutDir)accumulate_sharpen.h&quot; &quot;$(Fsr2ShaderDir)ffx_fsr2_accumulate_pass.hlsl&quot;" />
+    <Exec Command="&quot;$(Fsr2Fxc)&quot; $(Fsr2Args) /D FFX_FSR2_OPTION_APPLY_SHARPENING=0 /Vn g_fsr2_rcas /Fh &quot;$(Fsr2OutDir)rcas.h&quot; &quot;$(Fsr2ShaderDir)ffx_fsr2_rcas_pass.hlsl&quot;" />
+    <Exec Command="&quot;$(Fsr2Fxc)&quot; $(Fsr2Args) /D FFX_FSR2_OPTION_APPLY_SHARPENING=0 /Vn g_fsr2_compute_luminance_pyramid /Fh &quot;$(Fsr2OutDir)compute_luminance_pyramid.h&quot; &quot;$(Fsr2ShaderDir)ffx_fsr2_compute_luminance_pyramid_pass.hlsl&quot;" />
+    <Exec Command="&quot;$(Fsr2Fxc)&quot; $(Fsr2Args) /D FFX_FSR2_OPTION_APPLY_SHARPENING=0 /Vn g_fsr2_autogen_reactive /Fh &quot;$(Fsr2OutDir)autogen_reactive.h&quot; &quot;$(Fsr2ShaderDir)ffx_fsr2_autogen_reactive_pass.hlsl&quot;" />
+    <Exec Command="&quot;$(Fsr2Fxc)&quot; $(Fsr2Args) /D FFX_FSR2_OPTION_APPLY_SHARPENING=0 /Vn g_fsr2_tcr_autogen /Fh &quot;$(Fsr2OutDir)tcr_autogen.h&quot; &quot;$(Fsr2ShaderDir)ffx_fsr2_tcr_autogen_pass.hlsl&quot;" />
+  </Target>
+  <PropertyGroup>
+    <T6spGameDir Condition="'$(T6spGameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops II</T6spGameDir>
+  </PropertyGroup>
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(Configuration)|$(Platform)'=='Release|Win32' And Exists('$(T6spGameDir)\t6sp.exe')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(T6spGameDir)" ContinueOnError="WarnAndContinue" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) to $(T6spGameDir)" Condition="'$(MSBuildLastTaskResult)' == 'true'" />
+  </Target>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

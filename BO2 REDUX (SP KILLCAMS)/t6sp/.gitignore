@@ -1,0 +1,49 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+/.vs
+/t6sp/Release
+/t6sp/t6sp/Release
+/gsc-tool-static/gsc-tool-static
+/gsc-tool-static/Release
+/gsc-tool-static/Debug
+/t6sp/Debug
+/t6sp/t6sp/Debug
+/t6sp-launcher/Win32
+/t6sp-dlss/x64
+/example-mod/Win32
+/mod/Win32
+/sdk/Win32
+/Release
+/Release
+/lua-static/Win32
+/lua-static/Win32

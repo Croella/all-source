@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{9b6a0e3a-2f5c-4b8b-9c2f-3e7a5d1c6b40}</ProjectGuid>
+    <RootNamespace>luastatic</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <!-- Explicit and project-local, not left to MSBuild's implicit default
+         a stale build previously landed lua-static.lib in the solution-root
+         Release\ folder instead of a project-local one (unlike
+         gsc-tool-static, which lands in its own Release\/x64\Release\), an
+         inconsistency worth just removing rather than relying on whatever
+         the unconfigured default happens to resolve to. -->
+    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <RuntimeLibrary Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">MultiThreaded</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <!-- vendor/lua is pinned to the v5.1.1 tag, not latest master
+           deliberately: the target engine's Havok Script VM is Lua
+           5.1-API-compatible (confirmed via its -10002/LUA_GLOBALSINDEX
+           usage), and Lua's bytecode format is NOT compatible across major
+           versions (5.4/5.5's header alone differs enough that a chunk
+           compiled by a newer luaU_dump will not pass the engine's own
+           loader). Compiled as a plain static library of Lua's core
+           VM+compiler+stdlib, the same file set the upstream Makefile's
+           `liblua.a` uses for 5.1 specifically (every l*.c except lua.c,
+           the standalone REPL's own main(), and ltests.c, an internal test
+           harness) note this file set is 5.1-specific: lcorolib.c,
+           lctype.c and lutf8lib.c below don't exist yet at this tag (added
+           in later Lua versions) and must NOT be added back if this ever
+           gets updated to a newer tag without re-deriving bytecode
+           compatibility first. We only need luaL_loadbuffer + lua_dump
+           from this (compile source to bytecode in-process, no external
+           luac.exe/subprocess), pulling the standard library in too
+           (lbaselib etc.) costs little and keeps this a normal, complete
+           embeddable Lua rather than a hand-trimmed subset. -->
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\vendor\lua\lapi.c" />
+    <ClCompile Include="..\vendor\lua\lauxlib.c" />
+    <ClCompile Include="..\vendor\lua\lbaselib.c" />
+    <ClCompile Include="..\vendor\lua\lcode.c" />
+    <ClCompile Include="..\vendor\lua\ldblib.c" />
+    <ClCompile Include="..\vendor\lua\ldebug.c" />
+    <ClCompile Include="..\vendor\lua\ldo.c" />
+    <ClCompile Include="..\vendor\lua\ldump.c" />
+    <ClCompile Include="..\vendor\lua\lfunc.c" />
+    <ClCompile Include="..\vendor\lua\lgc.c" />
+    <ClCompile Include="..\vendor\lua\linit.c" />
+    <ClCompile Include="..\vendor\lua\liolib.c" />
+    <ClCompile Include="..\vendor\lua\llex.c" />
+    <ClCompile Include="..\vendor\lua\lmathlib.c" />
+    <ClCompile Include="..\vendor\lua\lmem.c" />
+    <ClCompile Include="..\vendor\lua\loadlib.c" />
+    <ClCompile Include="..\vendor\lua\lobject.c" />
+    <ClCompile Include="..\vendor\lua\lopcodes.c" />
+    <ClCompile Include="..\vendor\lua\loslib.c" />
+    <ClCompile Include="..\vendor\lua\lparser.c" />
+    <ClCompile Include="..\vendor\lua\lstate.c" />
+    <ClCompile Include="..\vendor\lua\lstring.c" />
+    <ClCompile Include="..\vendor\lua\lstrlib.c" />
+    <ClCompile Include="..\vendor\lua\ltable.c" />
+    <ClCompile Include="..\vendor\lua\ltablib.c" />
+    <ClCompile Include="..\vendor\lua\ltm.c" />
+    <ClCompile Include="..\vendor\lua\lundump.c" />
+    <ClCompile Include="..\vendor\lua\lvm.c" />
+    <ClCompile Include="..\vendor\lua\lzio.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\vendor\lua\lua.h" />
+    <ClInclude Include="..\vendor\lua\lauxlib.h" />
+    <ClInclude Include="..\vendor\lua\lualib.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

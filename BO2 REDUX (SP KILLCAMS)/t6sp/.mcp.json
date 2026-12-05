@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "t6mp-pdb": {
+      "type": "http",
+      "url": "http://127.0.0.1:13337/mcp"
+    },
+    "t6sp-latest": {
+      "type": "http",
+      "url": "http://127.0.0.1:13338/mcp"
+    },
+    "t6sp-outdated": {
+      "type": "http",
+      "url": "http://127.0.0.1:13339/mcp"
+    },
+    "t6sp-early": {
+      "type": "http",
+      "url": "http://127.0.0.1:13340/mcp"
+    },
+    "t6mp": {
+      "type": "http",
+      "url": "http://127.0.0.1:13341/mcp"
+    }
+  }
+}

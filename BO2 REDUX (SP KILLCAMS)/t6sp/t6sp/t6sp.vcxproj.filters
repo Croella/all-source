@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="components">
+      <UniqueIdentifier>{2cbd2d04-6f46-45e0-bd38-70afed96b28e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common">
+      <UniqueIdentifier>{6cba7a59-15bf-457d-9118-cee7c026c91b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="utils">
+      <UniqueIdentifier>{04260491-f7ac-4731-9f5c-c4139b74308c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common\loader">
+      <UniqueIdentifier>{5bc58aa1-8316-4f8b-81d2-3d905a95cc3f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="framework.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scheduler.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="vector.h">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="game.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="filesystem.h">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="detour.h">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="gamescript.h">
+      <Filter>components</Filter>
+    </ClInclude>
+    <ClInclude Include="component_loader.h">
+      <Filter>common\loader</Filter>
+    </ClInclude>
+    <ClInclude Include="loader_interface.h">
+      <Filter>common\loader</Filter>
+    </ClInclude>
+    <ClInclude Include="killcam.h">
+      <Filter>components</Filter>
+    </ClInclude>
+    <ClInclude Include="dlss_ipc.h">
+      <Filter>components</Filter>
+    </ClInclude>
+    <ClInclude Include="fsr2_d3d11.h">
+      <Filter>components</Filter>
+    </ClInclude>
+    <ClInclude Include="mods.h">
+      <Filter>components</Filter>
+    </ClInclude>
+    <ClInclude Include="mod_sdk.h">
+      <Filter>components</Filter>
+    </ClInclude>
+    <ClInclude Include="player.h">
+      <Filter>components</Filter>
+    </ClInclude>
+    <ClInclude Include="structs.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="hook.h">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="diag.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="assets.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="dllmain.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="gamescript.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="player.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="emblems.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="assets.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="cac.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="killcam.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="dlss.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="fsr2_d3d11.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\vendor\fsr2\src\ffx-fsr2-api\ffx_assert.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\vendor\fsr2\src\ffx-fsr2-api\ffx_fsr2.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="window_title.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="external_console.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="game_console.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="cheats.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="mods.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="mod_sdk.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="scheduler.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="vector.cpp">
+      <Filter>utils</Filter>
+    </ClCompile>
+    <ClCompile Include="filesystem.cpp">
+      <Filter>utils</Filter>
+    </ClCompile>
+    <ClCompile Include="component_loader.cpp">
+      <Filter>common\loader</Filter>
+    </ClCompile>
+    <ClCompile Include="hook.cpp">
+      <Filter>utils</Filter>
+    </ClCompile>
+    <ClCompile Include="gsc_loader.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="ui_scripting.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+    <ClCompile Include="console.cpp">
+      <Filter>components</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="t6sp.rc" />
+  </ItemGroup>
+</Project>

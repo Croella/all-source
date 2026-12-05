@@ -1,0 +1,7 @@
+[submodule "vendor/gsc-tool"]
+	path = vendor/gsc-tool
+	url = https://github.com/Croella/gsc-tool-t6sp.git
+	branch = t6sp/setmap
+[submodule "vendor/lua"]
+	path = vendor/lua
+	url = https://github.com/lua/lua.git

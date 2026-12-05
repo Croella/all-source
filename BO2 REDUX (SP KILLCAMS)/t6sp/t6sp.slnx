@@ -1,0 +1,16 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="t6sp/t6sp.vcxproj" Id="4f689b31-7c14-4f6e-ae59-e7eca35335a1" />
+  <Project Path="gsc-tool-static/gsc-tool-static.vcxproj" Id="3fc8e196-de77-4218-bc99-2e3d7ffa0de2" />
+  <Project Path="lua-static/lua-static.vcxproj" Id="9b6a0e3a-2f5c-4b8b-9c2f-3e7a5d1c6b40" />
+  <Project Path="t6sp-launcher/t6sp-launcher.vcxproj" Id="6a1f7e2c-9d3b-4a5e-8c7f-1b2d3e4f5a6b" />
+  <Project Path="t6sp-dlss/t6sp-dlss.vcxproj" Id="6bbe7077-a5e9-45a3-a043-82c8cd6a2bb6">
+    <Platform Solution="*|x86" Project="x64" />
+  </Project>
+  <Project Path="sdk/t6sp-sdk.vcxproj" Id="67f7831a-b6ae-41bc-b0c9-ca0876ca19fb" />
+  <Project Path="example-mod/example-mod.vcxproj" Id="9147718c-6204-4a8e-a045-432a716768c1" />
+  <Project Path="mod/mod.vcxproj" Id="788ac99d-dbd5-4a3c-a329-6a69042d62ec" />
+</Solution>

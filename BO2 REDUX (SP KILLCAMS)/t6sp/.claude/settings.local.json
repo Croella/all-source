@@ -1,0 +1,10 @@
+{
+  "enabledMcpjsonServers": [
+    "t6mp-pdb",
+    "t6sp-latest",
+    "t6sp-outdated",
+    "t6sp-early",
+    "t6mp"
+  ],
+  "enableAllProjectMcpServers": true
+}
