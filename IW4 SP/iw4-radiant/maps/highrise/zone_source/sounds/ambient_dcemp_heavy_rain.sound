@@ -1,0 +1,22 @@
+// iw4-radiant sound alias list: one block per variant (the game picks one per play)
+soundalias "ambient_dcemp_heavy_rain"
+{
+	name "ambient_dcemp_heavy_rain"
+	mixergroup "ambience"
+	file streamed "ambient" "amb_dcemp_heavy_rain.mp3"
+	volume 0.465 0.465
+	pitch 1 1
+	distance 120 600
+	sequence 0
+	flags 0x391d
+	velocityMin 0
+	slavePercentage 0.85
+	probability 1
+	lfePercentage 0.3
+	centerPercentage 0
+	startDelay 0
+	envelope 0 0 0
+	curve "$default"
+	speakermap "ambience" 0 000000000000003f000100000000003f 000000009a99993e000100009a99993e00020000cdcccc3d00030000cdcccc3d000400009a99193e000500009a99193e 000000000000803f01000000000000000001000000000000010100000000803f 000000003333333f01000000000000000001000000000000010100003333333f0002000000000000010200000000000000030000000000000103000000000000000400009a99993e01040000000000000005000000000000010500009a99993e
+	mss 0000000000000000
+}

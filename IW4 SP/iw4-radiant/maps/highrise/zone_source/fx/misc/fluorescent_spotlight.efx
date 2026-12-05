@@ -1,0 +1,22 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags looping;
+	flags runRelToEffect spawnRelative;
+	spawnLooping 1 0;
+	spawnRange 0 4500;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 1 0;
+	spawnOffsetHeight 1 0;
+	elasticity 1 0;
+	velGraph0X 1 { { 0 -0.5 1 -0.5 } { 0 -0.5 1 -0.5 } };
+	colorGraph 1 { { 0 0.909804 0.960784 1 1 0.909804 0.960784 1 } { 0 0.909804 0.960784 1 1 0.909804 0.960784 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 5000 1 5000 } { 0 5000 1 5000 } };
+	scaleGraph 1 { { 0 1.5 1 1.5 } { 0 1.5 1 1.5 } };
+	emitDist 1 0;
+	sortOrder 5;
+	spotLight;
+}

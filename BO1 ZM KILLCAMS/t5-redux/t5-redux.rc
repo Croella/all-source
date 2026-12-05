@@ -1,0 +1,4 @@
+#include "resource.h"
+
+// Raw menu sources, served to the game from memory by menus.cpp.
+IDR_MENU_KILLCAM RCDATA "menus\\killcam.menu"

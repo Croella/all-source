@@ -1,0 +1,18 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 1 0;
+	spawnFrustumCullRadius 127;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 1000 0;
+	sortOrder 0;
+	runner
+	{
+		"muzzleflashes/ak47_flshview_a"
+		"muzzleflashes/ak47_flshview_a"
+		"muzzleflashes/ak47_flshview_b"
+	};
+}

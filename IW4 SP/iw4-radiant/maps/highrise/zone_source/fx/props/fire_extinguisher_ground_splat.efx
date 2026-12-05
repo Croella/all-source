@@ -1,0 +1,36 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags;
+	flags runRelToEffect spawnRelative;
+	spawnOneShot 1 0;
+	spawnRange 0 1500;
+	spawnDelayMsec 100 0;
+	lifeSpanMsec 40000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot 0 360;
+	gravity 100 0;
+	elasticity 1 0;
+	atlasIndex 0;
+	atlasFps 1;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	velGraph0X 1 { { 0 250 1 250 } { 0 250 1 250 } };
+	velGraph0Y 1 { { 0 250 1 250 } { 0 250 1 250 } };
+	velGraph0Z 1 { { 0 250 1 250 } { 0 250 1 250 } };
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 0.505882 1 0.168627 } { 0 0.505882 1 0.168627 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 55 1 55 } { 0 55 1 55 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	decal
+	{
+		"mc/gfx_crater_snow_grenade"
+	};
+}

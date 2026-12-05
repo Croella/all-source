@@ -1,0 +1,32 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags;
+	flags runRelToSpawn spawnRelative;
+	spawnOneShot 1 0;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 50 0;
+	spawnOffsetRadius 0 50;
+	spawnOffsetHeight 0 50;
+	gravity -5 0;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 0;
+	atlasFps 0;
+	atlasLoopCount 1;
+	atlasColIndexBits 3;
+	atlasRowIndexBits 2;
+	atlasEntryCount 32;
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 1;
+	billboardSprite
+	{
+		"gfx_smk_white_atlas"
+	};
+}

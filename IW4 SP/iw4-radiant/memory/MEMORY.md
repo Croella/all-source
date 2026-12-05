@@ -1,0 +1,32 @@
+- [Project direction](project-direction.md) — x64 IW4 target, own compiler, C++20/D3D11/ImGui; editor is SP-only since 2026-11-22
+- [IW4 symbols and data](reference-iw4-symbols.md) — where PDBs (Xbox 360!), IDA databases, and game files live
+- [x64 zone format](x64-zone-format.md) -- 64-bit zones, unsigned header prefix, and open questions for the compiler
+- [Signed zone format](signed-zone-format.md) -- IWffs100 MP maps decoded (interleaved SHA-256 auth blocks); editor reads them
+- [Client integration](client-integration.md) -- Serenity accepts unsigned IWffu100 zones + builds assets in memory; the map load path
+- [x64 struct layouts](x64-struct-layouts.md) -- validated map-asset layouts (clipMap_t/GfxWorld/MapEnts/...) + src/game/iw4_structs.h
+- [Zone linker](zone-linker.md) -- map compiler + reversed loader stream model; full map zone passes loader sim; SP map import into editor works; in-game test next
+- [Live process dump](live-process-dump.md) -- editor reads running iw4mp.exe or iw4sp.exe via ReadProcessMemory to import a map's models/materials; RE'd pool addresses
+- [Compile & Run](compile-and-run.md) -- F5/F7 in Radiant AND Mod Tools compile SP to <game>/redux/usermaps/<map>/ (no zone/english copy), F5 starts iw4-redux.exe
+- [devmap loader DLL](devmap-loader-dll.md) -- iw4r_mapload.dll: redirects *.ff opens to the deploy folder so compiled maps devmap
+- [Lighting](lighting.md) -- IW4 lightmap/sun encoding + embedded sky (copied from trainer.ff); src/light baker (GPU + CPU fallback; directional lightmaps, 56-dir grid, primary spots, probes, pages) drives compile + editor preview (F9)
+- [World materials](world-materials.md) -- world materials embedded from a stock-definition library (matdefs); falloff/dust effects use our own compiled shaders
+- [Weapons](weapons.md) -- custom weapons from zone_source/weapons/** (IW4 weapon files, RE'd x64 layout), AK-74u loads in SP; layout validated live
+- [zone_source pipeline](zone-source.md) -- layout zone_source/<type>/<subfolders>/<asset>; custom models (M1 verified), M2 skinned models + xanims built (demo_tail in modeltest), awaiting in-game test; next M3 weapons; BO1 gun anims: j_gun hung off tag_weapon (model-space convention)
+- [Volumetric lighting](volumetric-lighting.md) -- shafts + height fog in iw4r_mapload.dll (INTZ depth, camera from VS constants, drawn before the HUD, player-clip occluders) + editor preview
+- [Custom sky](custom-sky.md) -- zone_source/skies/<sky>.png panorama -> inline cube sky; stock sky iwi = cubemap; night sky generator
+- [Zombies / SP AI](zombies-ai.md) -- path node compiler (stock PathData RE'd), actor_zombie aitype, maps\_zombies boarded windows; zm_test sample WORKS in-game
+- [Effects](effects.md) -- .efx -> FxEffectDef compiler (verified vs stock saw_flshview_c), BO1 materials/images auto-import, fx_origin -> generated script; awaiting in-game test
+- [Brush triggers](brush-triggers.md) -- trigger_multiple etc. -> MapEnts '?N' trigger models (stock format); importer rebuilds ?N/*N brushes (fixed SP crash on imported MP maps)
+- [World geometry](world-geometry.md) -- patches, brush models *N, static models (misc_model), XModel collision; stock formats RE'd; awaiting in-game test; scaled script_models -> <model>__s<scale> copies
+- [Map folder layout](map-folder-layout.md) -- maps/<map>/<map>.map + .gsc + zone_source/ + .ff; zm_test + geotest kept; no shared maps/zone_source
+- [SSAO, grading, DOF, flare, weather, light shafts, contact shadows](ssao-colorgrade.md) -- volumetric_ssao*/_contact*/_grade*/_dof*/_flare*/_glare*/_weather*/_lights* (+ spotlights) + trigger_grade/trigger_weather -> .volumetric -> DLL + editor passes; awaiting in-game test
+- [Memory in git](memory-in-git.md) -- this memory dir is a junction to <repo>/memory, committed with the repo
+- [Asset manager + Mod Tools](asset-manager.md) -- iw4modtools.exe is the MAIN program (maps + Asset Manager, launches Radiant); shared AssetPanel; Radiant is secondary
+- [Release layout](release-layout.md) -- build/Release = release: iw4modtools.exe, bin/iw4radiant.exe, bin/tools/ (DLL, zone tool, tests)
+- [Game export](game-export.md) -- export any single asset (weapon/model/anim/image/sound/fx/tracer/menu/rawfile) from any SP or MP .ff into zone_source; by-type browser + all-zones name catalog; no weapon packs
+- [SP launcher](sp-launcher.md) -- iw4-redux.exe runs iw4sp.exe in-process (h1-mod style, skips SteamStub), map loader + ImGui in-game console built in; SP console RVAs; launcher + vid_restart confirmed in-game
+- [Menus](menus.md) -- .menu support: zone_source/ui/**.menu -> MenuList; src/zone/menus parser/decompiler/writer; SP op table + encoding rules; all stock menus round-trip; awaiting in-game test
+- [Wet ground](wet-ground.md) -- rain splashes + wetness from a baked rain-shelter map, placeable puddle entities with SSR; post pass psWet in DLL + editor; awaiting in-game test
+- [Sky variation](sky-variation.md) -- volumetric_vary* (passing clouds, fog drift) + volumetric_lightning*: skyvary.h, DLL psSky + editor; voltest PASS, awaiting in-game test
+- [Glass + brush contents](glass-and-contents.md) -- breakable glass (FxWorld pieces, stock glass materials copied from boneyard.ff), caulk/hint/mantle/ladder contents rules, iw4r_contents overrides; awaiting in-game test
+- [Prefabs](prefabs.md) -- iw4r_prefab tag (entity key / brush attr), click=whole, Alt=part, make parts scriptable for animation, maps/prefabs/*.map; awaiting in-game test

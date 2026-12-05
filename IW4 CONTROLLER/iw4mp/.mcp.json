@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "iw4mp-pdb": {
+      "type": "http",
+      "url": "http://127.0.0.1:13337/mcp"
+    },
+    "iw4mp_2012": {
+      "type": "http",
+      "url": "http://127.0.0.1:13338/mcp"
+    },
+    "iw4mp_2013": {
+      "type": "http",
+      "url": "http://127.0.0.1:13339/mcp"
+    }
+  }
+}

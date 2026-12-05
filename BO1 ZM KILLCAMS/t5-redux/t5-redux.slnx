@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="t5-redux/t5-redux.vcxproj" Id="1283b239-e9b0-4083-af5b-25d73e7d8dd9" />
+</Solution>

@@ -1,0 +1,292 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags;
+	flags runRelToSpawn spawnRelative spawnFrustumCull;
+	spawnOneShot 1 0;
+	spawnFrustumCullRadius 60;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 100 0;
+	spawnOrgX 18 11;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	elasticity 1 0;
+	velGraph0X 1 { { 0 1.33333 1 1.33333 } { 0 1.33333 1 1.33333 } };
+	velGraph0Y 1 { { 0 1.33333 1 1.33333 } { 0 1.33333 1 1.33333 } };
+	velGraph0Z 1 { { 0 1.33333 1 1.33333 } { 0 1.33333 1 1.33333 } };
+	colorGraph 1 { { 0 1 0.713726 0.619608 1 1 0.713726 0.619608 } { 0 1 0.713726 0.619608 1 1 0.713726 0.619608 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 400.05 1 2.00026 } { 0 400.05 1 2.00026 } };
+	scaleGraph 1 { { 0 1.5 1 1.5 } { 0 1.5 1 1.5 } };
+	emitDist 1 0;
+	sortOrder 5;
+	light;
+}
+{
+	name "elem1";
+	editorFlags useRandVel0;
+	flags runRelToSpawn spawnRelative spawnFrustumCull;
+	spawnOneShot 2 0;
+	spawnRange 0 1000;
+	spawnFrustumCullRadius 105;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 400 0;
+	spawnOrgX -5 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot -360 720;
+	gravity -2 0;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 0;
+	atlasFps 64;
+	atlasLoopCount 1;
+	atlasColIndexBits 3;
+	atlasRowIndexBits 2;
+	atlasEntryCount 32;
+	velGraph0X 1 { { 0 500 0.5 119.438 1 126.794 } { 0 500 0.5 114.68 1 126.794 } };
+	colorGraph 1 { { 0 1 1 1 1 0.74902 0.74902 0.74902 } { 0 1 1 1 1 0.74902 0.74902 0.74902 } };
+	alphaGraph 1 { { 0 0.2 1 0 } { 0 0.2 1 0 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 0 1 100 } { 0 0 1 100 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	lightingFrac 0.247059;
+	billboardSprite
+	{
+		"gfx_smk_white_atlas"
+	};
+}
+{
+	name "elem2";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 3 0;
+	spawnRange 0 1000;
+	spawnFrustumCullRadius 13;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 5 0;
+	spawnOrgX 1 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot 360 -720;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 8;
+	atlasFps 64;
+	atlasLoopCount 1;
+	atlasColIndexBits 2;
+	atlasRowIndexBits 0;
+	atlasEntryCount 4;
+	colorGraph 1 { { 0 1 1 1 1 0.658824 0.658824 0.658824 } { 0 1 1 1 1 0.658824 0.658824 0.658824 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 27.013 1 12.4675 } { 0 27.013 1 12.4675 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 10;
+	billboardSprite
+	{
+		"gfx_muzflash_m16_sa_godray"
+	};
+}
+{
+	name "elem3";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 1 0;
+	spawnFrustumCullRadius 25;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 20 0;
+	spawnOrgX 2 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot 90 150;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 8;
+	atlasFps 64;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 27.5974 1 50 } { 0 27.5974 1 50 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_glow_org"
+	};
+}
+{
+	name "elem4";
+	editorFlags;
+	flags runRelToSpawn spawnRelative spawnFrustumCull;
+	spawnOneShot 1 0;
+	spawnRange 0 1000;
+	spawnFrustumCullRadius 127;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 700 0;
+	spawnOrgX 60 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot -360 720;
+	gravity -2 0;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 0;
+	atlasFps 20;
+	atlasLoopCount 1;
+	atlasColIndexBits 3;
+	atlasRowIndexBits 2;
+	atlasEntryCount 32;
+	velGraph0X 1 { { 0 25 1 25 } { 0 25 1 25 } };
+	colorGraph 1 { { 0 1 1 1 0.25 0.937255 0.937255 0.937255 0.5 0.87451 0.87451 0.87451 0.75 0.811765 0.811765 0.811765 1 0.74902 0.74902 0.74902 } { 0 1 1 1 0.25 0.937255 0.937255 0.937255 0.5 0.87451 0.87451 0.87451 0.75 0.811765 0.811765 0.811765 1 0.74902 0.74902 0.74902 } };
+	alphaGraph 1 { { 0 0 0.25 0.0941176 0.5 0.137255 0.75 0.0705882 1 0 } { 0 0 0.25 0.0941176 0.5 0.137255 0.75 0.0705882 1 0 } };
+	rotGraph 1 { { 0 0 0.25 0 0.5 0 0.75 0 1 0 } { 0 0 0.25 0 0.5 0 0.75 0 1 0 } };
+	sizeGraph0 1 { { 0 21.4286 0.25 53.5714 0.5 85.7143 0.75 117.857 1 150 } { 0 21.4286 0.25 53.5714 0.5 85.7143 0.75 117.857 1 150 } };
+	scaleGraph 1 { { 0 0 0.25 0 0.5 0 0.75 0 1 0 } { 0 0 0.25 0 0.5 0 0.75 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	lightingFrac 0.247059;
+	billboardSprite
+	{
+		"gfx_smk_white_atlas"
+	};
+}
+{
+	name "elem5";
+	editorFlags useRandColor;
+	flags runRelToEffect spawnRelative spawnFrustumCull nonUniformScale;
+	spawnOneShot 1 0;
+	spawnFrustumCullRadius 16.9;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 5 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 8;
+	atlasFps 16;
+	atlasLoopCount 1;
+	atlasColIndexBits 2;
+	atlasRowIndexBits 0;
+	atlasEntryCount 4;
+	velGraph0X 1 { { 0 -50.5 1 -50.5 } { 0 -50.5 1 -50.5 } };
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 0.627451 0.627451 0.627451 1 0.372549 0.372549 0.372549 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 12 1 12 } { 0 12 1 12 } };
+	sizeGraph1 1 { { 0 25 1 25 } { 0 25 1 25 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 10;
+	tail
+	{
+		"gfx_muzflash_m16_sa_godray"
+	};
+}
+{
+	name "elem6";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 1 0;
+	spawnFrustumCullRadius 38;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 20 0;
+	spawnOrgX 10 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot 90 150;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 8;
+	atlasFps 64;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 0.631373 1 0.635294 } { 0 0.631373 1 0.635294 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 38.6364 1 70 } { 0 38.6364 1 70 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_glow_org"
+	};
+}
+{
+	name "elem7";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 1 0;
+	spawnRange 50 150;
+	spawnFrustumCullRadius 31;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 150 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot 180 0;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 0;
+	atlasFps 0;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 0.145098 0.141176 1 1 0 0 1 } { 0 0.145098 0.141176 1 1 0 0 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 14.026 1 60 } { 0 14.026 1 60 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 1;
+	billboardSprite
+	{
+		"gfx_distortion_heat_far"
+	};
+}
+{
+	name "elem8";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 3 0;
+	spawnRange 1000 9000;
+	spawnFrustumCullRadius 24.3;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 5 0;
+	spawnOrgX 1 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot 360 -720;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 8;
+	atlasFps 64;
+	atlasLoopCount 1;
+	atlasColIndexBits 2;
+	atlasRowIndexBits 0;
+	atlasEntryCount 4;
+	colorGraph 1 { { 0 1 1 1 1 0.658824 0.658824 0.658824 } { 0 1 1 1 1 0.658824 0.658824 0.658824 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 54.0259 1 24.935 } { 0 54.0259 1 24.935 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 10;
+	billboardSprite
+	{
+		"gfx_muzflash_m16_sa_godray"
+	};
+}

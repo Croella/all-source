@@ -1,0 +1,33 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags looping useRandSize0 useRandSize1 useRandRotDelta;
+	flags runRelToEffect spawnRelative;
+	spawnLooping 750 0;
+	spawnRange 0 70000;
+	fadeInRange 35000 35000;
+	fadeOutRange 1000 3000;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 6000 0;
+	spawnOrgX -3000 6000;
+	spawnOffsetRadius 0 4000;
+	spawnOffsetHeight 0 10;
+	initialRot 360 -720;
+	atlasIndex 2;
+	atlasFps 0;
+	atlasLoopCount 1;
+	atlasColIndexBits 1;
+	atlasRowIndexBits 1;
+	atlasEntryCount 4;
+	colorGraph 1 { { 0 0.835294 0.803922 0.741176 0.25 0.835294 0.803922 0.741176 0.5 0.835294 0.803922 0.741176 0.75 0.835294 0.803922 0.741176 1 0.835294 0.803922 0.741176 } { 0 0.835294 0.803922 0.741176 0.25 0.835294 0.803922 0.741176 0.5 0.835294 0.803922 0.741176 0.75 0.835294 0.803922 0.741176 1 0.835294 0.803922 0.741176 } };
+	alphaGraph 1 { { 0 0 0.25 0.301961 0.5 0.309804 0.75 0.313726 1 0 } { 0 0 0.25 0.301961 0.5 0.309804 0.75 0.313726 1 0 } };
+	rotGraph 1 { { 0 0 0.25 0 0.5 0 0.75 0 1 0 } { 0 0.5 0.25 0.5 0.5 0.5 0.75 0.5 1 0.5 } };
+	sizeGraph0 1 { { 0 10000 0.25 9870.13 0.5 9740.26 0.75 9610.39 1 9480.52 } { 0 3571.43 0.25 3685.07 0.5 3798.7 0.75 3912.33 1 4025.97 } };
+	scaleGraph 1 { { 0 0 0.25 0 0.5 0 0.75 0 1 0 } { 0 0 0.25 0 0.5 0 0.75 0 1 0 } };
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_cloud_filler"
+	};
+}

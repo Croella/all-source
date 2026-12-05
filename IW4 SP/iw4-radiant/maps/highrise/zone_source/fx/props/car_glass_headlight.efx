@@ -1,0 +1,155 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags looping useRandVel0 useRandScale;
+	flags runRelToOffset spawnRelative spawnOffsetCylinder useCollision;
+	spawnLooping 8 10;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 6000 0;
+	spawnOffsetRadius 0 15;
+	spawnOffsetHeight 2 2;
+	spawnAnglePitch 90 0;
+	angleVelPitch 360 -720;
+	angleVelYaw 360 -720;
+	angleVelRoll 360 -720;
+	gravity 80 0;
+	elasticity 0.1 0.1;
+	velGraph0X 1 { { 0 200 1 200 } { 0 8.61244 1 12.4402 } };
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	scaleGraph 1 { { 0 0.75 1 0.75 } { 0 0.375 1 0.37013 } };
+	sortOrder 5;
+	model
+	{
+		"fx_glass_piece_large_01"
+		"fx_glass_piece_large_02"
+		"fx_glass_piece_large_03"
+	};
+}
+{
+	name "elem1";
+	editorFlags useRandVel0;
+	flags runRelToSpawn spawnRelative;
+	spawnOneShot 7 0;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 1000 0;
+	spawnOrgX 3 0;
+	spawnOrgY -3 6;
+	spawnOrgZ -3 6;
+	initialRot 0 360;
+	gravity -1 0;
+	atlasBehavior startRandom;
+	atlasIndex 16;
+	atlasFps 30;
+	atlasLoopCount 1;
+	atlasColIndexBits 3;
+	atlasRowIndexBits 2;
+	atlasEntryCount 32;
+	velGraph0X 1 { { 0 92.5836 1 10.7656 } { 0 0 1 0 } };
+	colorGraph 1 { { 0 0.752941 0.752941 0.752941 0.1 0.752941 0.752941 0.752941 0.2 0.752941 0.752941 0.752941 0.3 0.752941 0.752941 0.752941 0.4 0.752941 0.752941 0.752941 0.5 0.752941 0.752941 0.752941 0.6 0.752941 0.752941 0.752941 0.7 0.752941 0.752941 0.752941 0.8 0.752941 0.752941 0.752941 0.9 0.752941 0.752941 0.752941 1 0.752941 0.752941 0.752941 } { 0 0.752941 0.752941 0.752941 0.1 0.752941 0.752941 0.752941 0.2 0.752941 0.752941 0.752941 0.3 0.752941 0.752941 0.752941 0.4 0.752941 0.752941 0.752941 0.5 0.752941 0.752941 0.752941 0.6 0.752941 0.752941 0.752941 0.7 0.752941 0.752941 0.752941 0.8 0.752941 0.752941 0.752941 0.9 0.752941 0.752941 0.752941 1 0.752941 0.752941 0.752941 } };
+	alphaGraph 1 { { 0 0.494118 0.1 0.313726 0.2 0.211765 0.3 0.117647 0.4 0.0784314 0.5 0.0392157 0.6 0.0196078 0.7 0.0117647 0.8 0 0.9 0 1 0 } { 0 0.494118 0.1 0.313726 0.2 0.211765 0.3 0.117647 0.4 0.0784314 0.5 0.0392157 0.6 0.0196078 0.7 0.0117647 0.8 0 0.9 0 1 0 } };
+	rotGraph 1 { { 0 0 0.1 0 0.2 0 0.3 0 0.4 0 0.5 0 0.6 0 0.7 0 0.8 0 0.9 0 1 0 } { 0 0 0.1 0 0.2 0 0.3 0 0.4 0 0.5 0 0.6 0 0.7 0 0.8 0 0.9 0 1 0 } };
+	sizeGraph0 1 { { 0 8.8312 0.1 15.9481 0.2 23.065 0.3 30.1818 0.4 37.2987 0.5 44.4156 0.6 51.5325 0.7 58.6494 0.8 65.7662 0.9 72.8831 1 80 } { 0 8.8312 0.1 15.9481 0.2 23.065 0.3 30.1818 0.4 37.2987 0.5 44.4156 0.6 51.5325 0.7 58.6494 0.8 65.7662 0.9 72.8831 1 80 } };
+	scaleGraph 1 { { 0 0 0.1 0 0.2 0 0.3 0 0.4 0 0.5 0 0.6 0 0.7 0 0.8 0 0.9 0 1 0 } { 0 0 0.1 0 0.2 0 0.3 0 0.4 0 0.5 0 0.6 0 0.7 0 0.8 0 0.9 0 1 0 } };
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_smk_white_atlas"
+	};
+}
+{
+	name "elem2";
+	editorFlags useRandVel0 useRandColor useRandSize0 useRandSize1;
+	flags runRelToSpawn spawnRelative nonUniformScale;
+	spawnOneShot 5 0;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 300 0;
+	spawnOrgX 0 10;
+	spawnOffsetRadius 10 10;
+	atlasBehavior startIndexed;
+	atlasIndex 16;
+	atlasFps 45;
+	atlasLoopCount 1;
+	atlasColIndexBits 2;
+	atlasRowIndexBits 2;
+	atlasEntryCount 16;
+	velGraph0X 1 { { 0 175 1 175 } { 0 91.2681 1 175 } };
+	velGraph0Y 1 { { 0 100 1 100 } { 0 -100 1 -100 } };
+	velGraph0Z 1 { { 0 100 1 100 } { 0 -100 1 -100 } };
+	colorGraph 1 { { 0 0.568627 0.564706 0.513726 1 0.568627 0.564706 0.513726 } { 0 0.286275 0.286275 0.286275 1 0.270588 0.278431 0.27451 } };
+	alphaGraph 1 { { 0 1 1 0 } { 0 1 1 0 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 20 1 20 } { 0 1.81818 1 9.22078 } };
+	sizeGraph1 1 { { 0 0 1 50 } { 0 0 1 29.5455 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sortOrder 10;
+	tail
+	{
+		"gfx_wind_hl_atlas"
+	};
+}
+{
+	name "elem3";
+	editorFlags;
+	flags runRelToSpawn spawnRelative nonUniformScale;
+	spawnOneShot 1 0;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 100 0;
+	spawnOrgX 2 0;
+	initialRot 0 360;
+	atlasBehavior startRandom;
+	atlasIndex 0;
+	atlasFps 30;
+	atlasLoopCount 1;
+	atlasColIndexBits 3;
+	atlasRowIndexBits 2;
+	atlasEntryCount 32;
+	colorGraph 1 { { 0 1 1 1 1 0 0 0 } { 0 1 1 1 1 0 0 0 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 750 1 750 } { 0 750 1 750 } };
+	sizeGraph0 1 { { 0 0 1 20 } { 0 0 1 20 } };
+	sizeGraph1 1 { { 0 0 1 20 } { 0 0 1 20 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_smk_white_atlas_add"
+	};
+}
+{
+	name "elem4";
+	editorFlags useRandVel0;
+	flags runRelToSpawn spawnRelative spawnFrustumCull;
+	spawnOneShot 1 0;
+	spawnRange 20 980;
+	spawnFrustumCullRadius 60;
+	spawnDelayMsec 25 0;
+	lifeSpanMsec 400 0;
+	spawnOffsetRadius 1 9;
+	spawnOffsetHeight -11.5 23;
+	spawnAnglePitch 45 0;
+	spawnAngleYaw 45 0;
+	gravity 50 0;
+	elasticity 1 0;
+	atlasIndex 0;
+	atlasFps 1;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	velGraph0X 1 { { 0 170 1 170 } { 0 87.0335 1 88.6604 } };
+	colorGraph 1 { { 0 1 1 1 0.25 1 1 1 0.5 1 1 1 0.75 1 1 1 1 1 1 1 } { 0 1 1 1 0.25 1 1 1 0.5 1 1 1 0.75 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 0.521569 0.25 0.392157 0.5 0.258824 0.75 0.129412 1 0 } { 0 0.521569 0.25 0.392157 0.5 0.258824 0.75 0.129412 1 0 } };
+	rotGraph 1 { { 0 0 0.25 0 0.5 0 0.75 0 1 0 } { 0 0 0.25 0 0.5 0 0.75 0 1 0 } };
+	sizeGraph0 1 { { 0 0 0.25 1 0.5 1 0.75 1 1 1 } { 0 0 0.25 1 0.5 1 0.75 1 1 1 } };
+	scaleGraph 1 { { 0 0 0.25 12.5 0.5 25 0.75 37.5 1 50 } { 0 0 0.25 12.5 0.5 25 0.75 37.5 1 50 } };
+	emitDist 1 0;
+	sortOrder 5;
+	cloud
+	{
+		"cloud_glass"
+	};
+}

@@ -1,0 +1,54 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags useRandVel0;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 0 1;
+	spawnRange 0 1500;
+	spawnFrustumCullRadius 25;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 100 0;
+	spawnOrgX 20 0;
+	spawnOrgY 5 0;
+	spawnOrgZ -22 0;
+	spawnOffsetRadius 20 20;
+	spawnOffsetHeight 20 20;
+	initialRot 0 360;
+	gravity -5 0;
+	elasticity 1 0;
+	velGraph0Y 1 { { 0 -9.80402 1 -58.82 } { 0 49.02 1 107.84 } };
+	velGraph0Z 1 { { 0 29.42 1 88.24 } { 0 -29.42 1 -78.44 } };
+	emitDist 1 0;
+	sortOrder 20;
+	runner
+	{
+		"fire/firelp_small_pm_a"
+	};
+}
+{
+	name "elem1";
+	editorFlags useRandVel0;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 0 1;
+	spawnRange 0 1500;
+	spawnFrustumCullRadius 25;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 100 0;
+	spawnOrgX 45 0;
+	spawnOrgY 10 15;
+	spawnOrgZ -5 10;
+	spawnOffsetRadius 20 20;
+	spawnOffsetHeight 20 20;
+	initialRot 0 360;
+	gravity -5 0;
+	elasticity 1 0;
+	velGraph0Y 1 { { 0 -9.80402 1 -58.82 } { 0 49.02 1 107.84 } };
+	velGraph0Z 1 { { 0 29.42 1 88.24 } { 0 -29.42 1 -78.44 } };
+	emitDist 1 0;
+	sortOrder 20;
+	runner
+	{
+		"fire/firelp_small_pm_a"
+	};
+}

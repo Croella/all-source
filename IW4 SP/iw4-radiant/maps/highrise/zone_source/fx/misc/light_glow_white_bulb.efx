@@ -1,0 +1,61 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags looping;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnLooping 50 0;
+	spawnRange 0 4000;
+	fadeInRange 3000 1000;
+	spawnFrustumCullRadius 1000;
+	spawnDelayMsec 1 0;
+	lifeSpanMsec 50 0;
+	elasticity 1 0;
+	atlasIndex 0;
+	atlasFps 1;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 0.286275 0.286275 0.286275 1 0.286275 0.286275 0.286275 } { 0 0.286275 0.286275 0.286275 1 0.286275 0.286275 0.286275 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 25 1 25 } { 0 25 1 25 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_spotlight_lensflare_rainbow_z5_eye10"
+	};
+}
+{
+	name "elem1";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 0 0;
+	spawnRange 0 4000;
+	fadeInRange 3000 1000;
+	spawnFrustumCullRadius 1000;
+	spawnDelayMsec 1 0;
+	lifeSpanMsec 50 0;
+	spawnOrgX 0.6 0;
+	elasticity 1 0;
+	atlasIndex 0;
+	atlasFps 1;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 0.843137 0.843137 0.843137 1 0.843137 0.843137 0.843137 } { 0 0.843137 0.843137 0.843137 1 0.843137 0.843137 0.843137 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 9 1 9 } { 0 9 1 9 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_spotlight_lensflare_rainbow_z5_eye10"
+	};
+}

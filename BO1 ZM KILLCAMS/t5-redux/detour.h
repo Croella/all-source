@@ -1,0 +1,144 @@
+#pragma once
+#include <windows.h>
+#include <tlhelp32.h>
+#include <detours.h>
+#include <stdexcept>
+#include <vector>
+
+namespace utils
+{
+    namespace detour_detail
+    {
+        // Detours only fixes up threads that are already suspended, so every other
+        // thread is suspended around each transaction while live code is patched.
+        inline std::vector<HANDLE> suspend_other_threads()
+        {
+            std::vector<HANDLE> threads;
+            const DWORD pid = GetCurrentProcessId();
+            const DWORD selfTid = GetCurrentThreadId();
+
+            const HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+            if (snapshot == INVALID_HANDLE_VALUE)
+                return threads;
+
+            THREADENTRY32 entry{};
+            entry.dwSize = sizeof(entry);
+            if (Thread32First(snapshot, &entry))
+            {
+                do
+                {
+                    if (entry.dwSize < FIELD_OFFSET(THREADENTRY32, th32OwnerProcessID) + sizeof(entry.th32OwnerProcessID))
+                        continue;
+                    if (entry.th32OwnerProcessID != pid || entry.th32ThreadID == selfTid)
+                        continue;
+
+                    HANDLE hThread = OpenThread(THREAD_SUSPEND_RESUME | THREAD_GET_CONTEXT | THREAD_SET_CONTEXT, FALSE, entry.th32ThreadID);
+                    if (!hThread)
+                        continue;
+
+                    if (SuspendThread(hThread) == static_cast<DWORD>(-1))
+                    {
+                        CloseHandle(hThread);
+                        continue;
+                    }
+
+                    threads.push_back(hThread);
+                }
+                while (Thread32Next(snapshot, &entry));
+            }
+
+            CloseHandle(snapshot);
+            return threads;
+        }
+
+        inline void resume_threads(std::vector<HANDLE>& threads)
+        {
+            for (HANDLE h : threads)
+            {
+                ResumeThread(h);
+                CloseHandle(h);
+            }
+            threads.clear();
+        }
+    }
+
+    class detour
+    {
+    public:
+        detour() = default;
+
+        ~detour()
+        {
+            detach();
+        }
+
+        detour(const detour&) = delete;
+        detour& operator=(const detour&) = delete;
+
+        // Attach detour
+        bool attach(void* target, void* replacement)
+        {
+            detach();
+
+            m_target = target;
+            m_detour = replacement;
+            m_original = target;
+
+            auto suspended = detour_detail::suspend_other_threads();
+
+            DetourTransactionBegin();
+            DetourUpdateThread(GetCurrentThread());
+            for (HANDLE h : suspended)
+                DetourUpdateThread(h);
+            LONG err = DetourAttach(&m_original, m_detour);
+            DetourTransactionCommit();
+
+            detour_detail::resume_threads(suspended);
+
+            return (err == NO_ERROR);
+        }
+
+        // Detach detour
+        void detach()
+        {
+            if (m_target && m_original)
+            {
+                auto suspended = detour_detail::suspend_other_threads();
+
+                DetourTransactionBegin();
+                DetourUpdateThread(GetCurrentThread());
+                for (HANDLE h : suspended)
+                    DetourUpdateThread(h);
+                DetourDetach(&m_original, m_detour);
+                DetourTransactionCommit();
+
+                detour_detail::resume_threads(suspended);
+            }
+
+            m_target = nullptr;
+            m_detour = nullptr;
+            m_original = nullptr;
+        }
+
+        // Invoke original (trampoline) with proper type
+        template <typename Ret, typename... Args>
+        Ret invoke(Args... args)
+        {
+            using Fn = Ret(*)(Args...);
+            Fn fn = reinterpret_cast<Fn>(m_original);
+            if (!fn) throw std::runtime_error("detour::invoke called on null original");
+            return fn(std::forward<Args>(args)...);
+        }
+
+        // Trampoline to the original, for hooks that have to jump to it from asm.
+        void* original() const
+        {
+            return m_original;
+        }
+
+    private:
+        void* m_target{ nullptr };
+        void* m_detour{ nullptr };
+        void* m_original{ nullptr }; // trampoline (Detours writes back)
+    };
+}

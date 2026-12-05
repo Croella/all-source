@@ -1,0 +1,36 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags looping useRandRotDelta;
+	flags runRelToEffect spawnRelative;
+	spawnLooping 800 0;
+	spawnRange 0 600;
+	fadeInRange 300 300;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 5000 0;
+	spawnOrgX -200 400;
+	spawnOrgY -20 40;
+	spawnOrgZ -20 40;
+	spawnOffsetRadius 50 50;
+	initialRot 360 -720;
+	atlasBehavior startRandom;
+	atlasIndex 0;
+	atlasFps 0;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 1 1 1 0.5 1 1 1 1 1 1 1 } { 0 1 1 1 0.5 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 0 0.5 0.223529 1 0 } { 0 0 0.5 0.223529 1 0 } };
+	rotGraph 1 { { 0 -5 0.5 -5 1 -5 } { 0 5 0.5 5 1 5 } };
+	sizeGraph0 1 { { 0 100 0.5 100 1 100 } { 0 100 0.5 100 1 100 } };
+	scaleGraph 1 { { 0 0 0.5 0 1 0 } { 0 0 0.5 0 1 0 } };
+	sortOrder 5;
+	lightingFrac 0.498039;
+	billboardSprite
+	{
+		"gfx_fog_wisp_afm_z3_nofog"
+		"gfx_fog1_wisp_afm_z3_nofog"
+	};
+}

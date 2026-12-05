@@ -1,0 +1,3 @@
+[submodule "iw4mp-lobbytools/asmjit"]
+	path = iw4mp-lobbytools/asmjit
+	url = https://github.com/asmjit/asmjit.git

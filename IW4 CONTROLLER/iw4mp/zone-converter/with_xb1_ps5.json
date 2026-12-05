@@ -1,0 +1,665 @@
+{
+  "_comment": "IW4/MW2 zone dump (x64-shaped). Edit \"glyphs\" arrays freely (add/remove/change entries -- letter/x0/y0/dx/pixelWidth/pixelHeight/s0/t0/s1/t1). Other fields are opaque hex, round-tripped byte-exact if left alone.",
+  "assets": [
+    {
+      "headerHex": "ffffffffffffffffffffffff0300000000000102020500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "opaque",
+      "trailingHex": "0000000070706363307430743000",
+      "type": 8,
+      "typeName": "VERTEXDECL"
+    },
+    {
+      "headerHex": "ffffffffffffffff0000000000000000ffffffffffffffff7000000000000000",
+      "kind": "opaque",
+      "name": "trivial_vertcol_simple.hlsl",
+      "trailingHex": "0003fefffeff2a00435441421c0000007f0000000003feff020000001c00000000010020780000004400000002000000040002005c000000000000006c00000002000400040012005c000000000000007669657750726f6a656374696f6e4d617472697800ababab03000300040004000100000000000000776f726c644d61747269780076735f335f30004d6963726f736f6674202852292044334458392053686164657220436f6d70696c657220005100000508000fa00000803f0000000000000000000000001f0000020000008000000f901f0000020a00008001000f901f0000020500008002000f901f0000020000008000000fe01f0000020a00008001000fe01f00000205000080020003e00400000400000f8000002490080040a0080015a009000003010001800000e4800400e4a009000003010002800000e4800500e4a009000003010004800000e4800600e4a009000003010008800000e4800700e4a009000003000001e00100e4800000e4a009000003000002e00100e4800100e4a009000003000004e00100e4800200e4a009000003000008e00100e4800300e4a00100000201000fe00100e49001000002020003e00200e490ffff0000",
+      "type": 7,
+      "typeName": "VERTEXSHADER"
+    },
+    {
+      "headerHex": "ffffffffffffffff0000000000000000ffffffffffffffff3400000000000000",
+      "kind": "opaque",
+      "name": "trivial_vertcol_simple.hlsl",
+      "trailingHex": "0003fffffeff2000435441421c000000570000000003ffff010000001c00000000010020500000003000000003000000010002004000000000000000636f6c6f724d617053616d706c65720004000c0001000100010000000000000070735f335f30004d6963726f736f6674202852292044334458392053686164657220436f6d70696c657220001f0000020a00008000000f901f00000205000080010003901f0000020000009000080fa04200000300002f800100e4900008e4a00500000300082f800000e4800000e490ffff0000ffffffff000000001d00003000000000000000000000000000000000ffffffff000000000000000000000000000000000000000000000000000000",
+      "type": 6,
+      "typeName": "PIXELSHADER"
+    },
+    {
+      "headerHex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000032640000000000ffffffffffffffff000001000000000005000030000000000d0000300000000015000030000000000101010000000000ffffffffffffffff030004000000000062000004000000000300000000000000560000040000000002000000000000004110aba000000000",
+      "kind": "opaque",
+      "name": "trivial_vertcol_simple2d",
+      "trailingHex": "",
+      "type": 9,
+      "typeName": "TECHNIQUE_SET"
+    },
+    {
+      "headerHex": "ffffffffffffffff030001000000000004000000040000000100010001000000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "gamefonts_gamepad",
+      "trailingHex": "00000000000000000000000000000000",
+      "type": 10,
+      "typeName": "IMAGE"
+    },
+    {
+      "headerHex": "ffffffffffffffff030001000000000004000000040000000100010001000000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "gamefonts_gamepad_ps3",
+      "trailingHex": "00000000000000000000000000000000",
+      "type": 10,
+      "typeName": "IMAGE"
+    },
+    {
+      "headerHex": "ffffffffffffffff030001000000000004000000040000000100010001000000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "hud_dpad_ps3",
+      "trailingHex": "00000000000000000000000000000000",
+      "type": 10,
+      "typeName": "IMAGE"
+    },
+    {
+      "headerHex": "ffffffffffffffff002f01010000000000000000000000000000000000000000ffffffff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000103040000001d00003000000000ffffffffffffffff0000000000000000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "fonts/gamefonts_gamepad",
+      "textureDefsHex": [
+        "4110aba06370e2002500003000000000"
+      ],
+      "trailingHex": "6591121802000ee0",
+      "type": 5,
+      "typeName": "MATERIAL"
+    },
+    {
+      "headerHex": "ffffffffffffffff002201010000000000000000000000000000000000000000ffffffff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000103040000001d00003000000000ffffffffffffffff0000000000000000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "fonts/gamefonts_gamepad_glow",
+      "textureDefsHex": [
+        "4110aba06370e2002500003000000000"
+      ],
+      "trailingHex": "2591221802000ee0",
+      "type": 5,
+      "typeName": "MATERIAL"
+    },
+    {
+      "headerHex": "ffffffffffffffff002f01010000000000000000000000000000000000000000ffffffff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000103040000001d00003000000000ffffffffffffffff0000000000000000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "fonts/gamefonts_ps3",
+      "textureDefsHex": [
+        "4110aba06370e2002d00003000000000"
+      ],
+      "trailingHex": "6591121802000ee0",
+      "type": 5,
+      "typeName": "MATERIAL"
+    },
+    {
+      "headerHex": "ffffffffffffffff002f01010000000000000000000000000000000000000000ffffffff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000103040000001d00003000000000ffffffffffffffff0000000000000000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "hud_dpad_ps3",
+      "textureDefsHex": [
+        "4110aba06370e2003500003000000000"
+      ],
+      "trailingHex": "6591121802000ee0",
+      "type": 5,
+      "typeName": "MATERIAL"
+    },
+    {
+      "fontName": "fonts/gamepadFont",
+      "glowMaterial": 805306437,
+      "glyphs": [
+        {
+          "dx": 32,
+          "letter": 1,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.53125,
+          "s1": 0.58984375,
+          "t0": 0.07000000029802322,
+          "t1": 0.3700000047683716,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 2,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.59765625,
+          "s1": 0.65625,
+          "t0": 0.07000000029802322,
+          "t1": 0.3700000047683716,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 3,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.6640625,
+          "s1": 0.72265625,
+          "t0": 0.07000000029802322,
+          "t1": 0.3700000047683716,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 4,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.73046875,
+          "s1": 0.7890625,
+          "t0": 0.07000000029802322,
+          "t1": 0.3700000047683716,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 5,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.798828125,
+          "s1": 0.853515625,
+          "t0": 0.07000000029802322,
+          "t1": 0.3700000047683716,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 6,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.865234375,
+          "s1": 0.919921875,
+          "t0": 0.07000000029802322,
+          "t1": 0.3700000047683716,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 14,
+          "pixelHeight": 27,
+          "pixelWidth": 32,
+          "s0": 0.927734375,
+          "s1": 0.990234375,
+          "t0": 0.4300000071525574,
+          "t1": 0.6700000166893005,
+          "x0": 0,
+          "y0": -27
+        },
+        {
+          "dx": 32,
+          "letter": 15,
+          "pixelHeight": 27,
+          "pixelWidth": 32,
+          "s0": 0.927734375,
+          "s1": 0.990234375,
+          "t0": 0.10000000149011612,
+          "t1": 0.3400000035762787,
+          "x0": 0,
+          "y0": -27
+        },
+        {
+          "dx": 54,
+          "letter": 16,
+          "pixelHeight": 33,
+          "pixelWidth": 54,
+          "s0": 0.396484375,
+          "s1": 0.498046875,
+          "t0": 0.4000000059604645,
+          "t1": 0.7200000286102295,
+          "x0": 0,
+          "y0": -31
+        },
+        {
+          "dx": 54,
+          "letter": 17,
+          "pixelHeight": 33,
+          "pixelWidth": 54,
+          "s0": 0.396484375,
+          "s1": 0.498046875,
+          "t0": 0.05000000074505806,
+          "t1": 0.3700000047683716,
+          "x0": 0,
+          "y0": -31
+        },
+        {
+          "dx": 32,
+          "letter": 18,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.53125,
+          "s1": 0.58984375,
+          "t0": 0.4099999964237213,
+          "t1": 0.699999988079071,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 19,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.59765625,
+          "s1": 0.65625,
+          "t0": 0.4099999964237213,
+          "t1": 0.699999988079071,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 20,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.6640625,
+          "s1": 0.72265625,
+          "t0": 0.4000000059604645,
+          "t1": 0.699999988079071,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 21,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.73046875,
+          "s1": 0.7890625,
+          "t0": 0.4000000059604645,
+          "t1": 0.699999988079071,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 22,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.796875,
+          "s1": 0.85546875,
+          "t0": 0.4000000059604645,
+          "t1": 0.699999988079071,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 32,
+          "letter": 23,
+          "pixelHeight": 32,
+          "pixelWidth": 32,
+          "s0": 0.86328125,
+          "s1": 0.921875,
+          "t0": 0.4000000059604645,
+          "t1": 0.699999988079071,
+          "x0": 0,
+          "y0": -29
+        },
+        {
+          "dx": 43,
+          "letter": 24,
+          "pixelHeight": 22,
+          "pixelWidth": 43,
+          "s0": 0.265625,
+          "s1": 0.3671875,
+          "t0": 0.6000000238418579,
+          "t1": 0.9200000166893005,
+          "x0": 0,
+          "y0": -26
+        },
+        {
+          "dx": 42,
+          "letter": 25,
+          "pixelHeight": 42,
+          "pixelWidth": 42,
+          "s0": 0.09765625,
+          "s1": 0.17578125,
+          "t0": 0.5799999833106995,
+          "t1": 0.9800000190734863,
+          "x0": 0,
+          "y0": -43
+        },
+        {
+          "dx": 42,
+          "letter": 1,
+          "pixelHeight": 42,
+          "pixelWidth": 42,
+          "s0": 0.009765625,
+          "s1": 0.083984375,
+          "t0": 0.17000000178813934,
+          "t1": 0.550000011920929,
+          "x0": 0,
+          "y0": -43
+        },
+        {
+          "dx": 42,
+          "letter": 2,
+          "pixelHeight": 42,
+          "pixelWidth": 42,
+          "s0": 0.099609375,
+          "s1": 0.173828125,
+          "t0": 0.17000000178813934,
+          "t1": 0.550000011920929,
+          "x0": 0,
+          "y0": -43
+        },
+        {
+          "dx": 42,
+          "letter": 3,
+          "pixelHeight": 42,
+          "pixelWidth": 42,
+          "s0": 0.189453125,
+          "s1": 0.263671875,
+          "t0": 0.17000000178813934,
+          "t1": 0.550000011920929,
+          "x0": 0,
+          "y0": -43
+        },
+        {
+          "dx": 42,
+          "letter": 4,
+          "pixelHeight": 42,
+          "pixelWidth": 42,
+          "s0": 0.279296875,
+          "s1": 0.353515625,
+          "t0": 0.17000000178813934,
+          "t1": 0.550000011920929,
+          "x0": 0,
+          "y0": -43
+        }
+      ],
+      "kind": "font",
+      "material": 805306429,
+      "pixelHeight": 27,
+      "type": 24,
+      "typeName": "FONT"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_A",
+      "scriptStringIndex": 1,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_B",
+      "scriptStringIndex": 2,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_X",
+      "scriptStringIndex": 3,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_Y",
+      "scriptStringIndex": 4,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_LSHLDR",
+      "scriptStringIndex": 5,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_RSHLDR",
+      "scriptStringIndex": 6,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_START",
+      "scriptStringIndex": 14,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_BACK",
+      "scriptStringIndex": 15,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_LSTICK",
+      "scriptStringIndex": 16,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_RSTICK",
+      "scriptStringIndex": 17,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_RTRIG",
+      "scriptStringIndex": 19,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_BUTTON_LTRIG",
+      "scriptStringIndex": 18,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_DPAD_UP",
+      "scriptStringIndex": 20,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_DPAD_DOWN",
+      "scriptStringIndex": 21,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_DPAD_LEFT",
+      "scriptStringIndex": 22,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffffffffffffffffffff",
+      "kind": "opaque",
+      "name": "KEY_DPAD_RIGHT",
+      "scriptStringIndex": 23,
+      "trailingHex": "",
+      "type": 27,
+      "typeName": "LOCALIZE_ENTRY"
+    },
+    {
+      "headerHex": "ffffffffffffffff160100006e020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "gamepad_default.cfg",
+      "trailingHex": "78da75915d6bc2301486af15fc0f25b7c298dbfe403fb62916951ad97615d2f63496a649494ed19fbf9439b0e9769be779794fceb18081e878c9f21e512b1b6b55d5222082b7303c9750f15e2259cc17f3bc5665109d28ddef5814c6db802c6da10d583266471a663420a88590d082ea27e9ecb84e936c469695e1c24ba7bfccb6ba816994669b774739222f1a3f7b83b60328199e8dbefcd14d37f1d6492d488049f90de606389e99ed4cad7e7e6fc79b62c6625d34c3822414c85a7e9dad1e1ea79efcc71b178733572ab445ae4a6fa668400328fc693f07d25b302035f7635f0e5e80770aae77e74b0e61c24e8721c80bacddc5a5c66045ee71b2ffd879c2d348485fdfa8273c8f047785b56fbc38e31b057dbd0d",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "ffffffffffffffff1801000072020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "gamepad_default_alt.cfg",
+      "trailingHex": "78da7591c16ec2300c86cf20f10e55ae48d3d8f602856e03810095a06da7c8b46ea89a2655e20a1e7fa9c6249a6ed77cdf6f3bb6438a6403b938b54446bb85d145292326a1c6ee39c7025a450214b1c978323e953a8fe647ce775b318f17eb884d5d662c3ad667071ea73c6264a45458a36e07e994a7abf7119b16166410dedc90ab4d85c3e061b949528f8108b22accfe52d720e682ced65cfe28c1578bb5976a5488830a3778b2087416aeb1a5fef9bdeb6f4b58476556754b529891a8e13a9a3d3c0e3df58fd76f1c8f7c53691c81ce8399e61dea40164efbd991d6a14565208c7d79784168345eefce97ece3441cf75d10322afdd595a168c6ee71b2fbd806c2534fd8bcbef14078ee09fe84cbd078f1c637fa05bead",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "ffffffffffffffff170100006f020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "gamepad_tactical.cfg",
+      "trailingHex": "78da7591d14ec2301486af47c23b34bd2531a2bec0d8540804c82851af9a6e3b9485ae5dda43e0f16d0d46d7e96dbfefeff9738e0324b213352fcf8846bbcce843230995a285f08ca2c2a6128a8e47e351d9e89accf68c6dd67c96664b4227ae32161cedb31d4b0b46281a2915b4a0cf8374b19baff222a1938315324aafbe996bcd098651562c5e3d15e8bb9de2ec0dba0ec0973f5a73f963365b64cb20a1d0150ca6df686941e091bbce361abf3e71fd5d71ebfc6a4ebc8683820a792baec9f4ee7ee8a97fbcfee034f143a509a5eaa8d32ca01614c465df03383bb0a08c88531f1e5e40741aaef8b3847c9be67cbf0dc1705a7f7265904ce96f9c6fded691f0d01356cf2f2c121e7b82bfc23c369ebcf1090837bd6d",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "ffffffffffffffff1901000073020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "gamepad_tactical_alt.cfg",
+      "trailingHex": "78da75915d6fc2201486af35f13f106e4d96b9ed0ff4639bc6464dc56cbb22b43dc5a6141aa0d19f3fc85c62e976cbf3bc87f361c022deb38a1683b54a9a44c9bae10873d6817fb6acb44dc90465c2e2c57c312f1a59a1f844c87e47e328d922bc34a5d260f0981d49941384ade25c40077298a473926fde6778596bc683707643a6532d4c83c77596e60e33ebda6bc3ec2f353d801be0acd5e58f1264936cbd64992c6152e2460b0dcc9ea9e975237fc637e37d516ddc7a5a5a412da0b4b463d7d9eae171ea897fbcf1c7d1cc7dca956faa0a7a8a3dea4040d8eca70783010d42b130f5e5e005582fe17a77bef410a5f474f0417f5e7776a12c5ae17b9cee3f7681f03412b2d7371208cf23c19d701d1a2fcef806fe3fbf0d",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "ffffffffffffffff150100006c020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "gamepad_lefty.cfg",
+      "trailingHex": "78da7591d14e833014409f59b27f687835314efd0106ea96916d615dd4a7a6c0a5239496b4976cfebdc5cc28455f7bcee96d6e2d20111d2f59de236a6563adaa5a9050f016866309157e84f3d97c96d7aa24cb23a5bb2d5b46f1868437b6d0066c3866071a659484a88590d082ea27757658a54916b8bed50d7879fa0d2bc3c534a5d9fa65283b8092e1c9e8b3df5f0d8ec88be68fd9741d6f1ccf0d703c31db995ae1e40d57a90509f075871def89198b75d1b0122a0905b2965f82c5edddd493ff78e38151e086096d91abd27bcb72400328fc4dbd0da4b760406aee67ef0e9e81770a2ef8b384641f25ecb81f425e60edfe5b6a248bf0374e76af5b4fb81f09e9d333f5848791e03e60e51b8fcef8046b56bc4c",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "ffffffffffffffff1701000070020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "gamepad_lefty_alt.cfg",
+      "trailingHex": "78da7591d16a833014409f2df41f82af83b16efb01abdb5a2a6db129db9e42d46b2ac644922bedfe7e717450e3f69a73ce4dc8b5804474bc64798fa8958db5aa6a4142c15b188e2554f8c5b8c4703e9bcff25a956479a474b765cb28de90f0ce16da800dc7ec40a38c9210b510125a50fda4ce68b67e0b5cdeea06bc3abdb2ca70310d0fab34c986b20328199e8c3efbfdafc21179d1fc3182aee38de3b9018e27663b532b9c0cb94a2d48809f1976fc57cc58ac8b869550492890b5fc122cee1fa69efcc71b5f1805ee32a12d72557a6f590e680085ff551f03e92d18909afbd9a78367e09d82cbcdfa927d94b0e37e087981b5dbb9d44816e12d4e76ef5b4f781c09e9cb2bf584a791e036b8f28d67677c035d7abdec",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "ffffffffffffffffe900000067020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "thumbstick_default.cfg",
+      "trailingHex": "78dab590c16ec2300c86ef95fa0e1667b4de9176b0da8e4530d6b901d653146860d1804e4d3af1f8508b41ab7125177f493ed9f21f45cf0f3b61104580ce556babbd81dae81de8a375e02bf8b5b56f2ef72716e9faad6b03e7330254d35c8a78a28ae18d3f5ba6ffcc0e4912e3714aec5f98bb2f3af378c00816a87291a4c3165ede69899430cf332e052eb96642c6af4c2825c693b6dd233373c6c3f64797ca79bbfe767175d8d82d0cfc57b35ff1932acd46373b3f08833058d943c93bddf2f95b0cde3053f9c71c294dee894567f1bedbb3a9d3f69c099b53314b91ee69c535b29e78027845ac9b",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "ffffffffffffffffea00000066020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "thumbstick_southpaw.cfg",
+      "trailingHex": "78dab590c16ec2300c86ef95fa0e1667b4de9176b0da8e4574a3b801d65314a08368405193c21e7fd462d00aaee4e22fc9275bfe83e0f569c7f78200d0da7269b42ba02af416f4afb1e04a389acad597fb0b8b74fdd65501e7330054492645385279ffc65f0dd33db34392c4701813fb17e6eeb3d63c1e308019aa4c4471bf81b731cd9122e669ca25c739d754c8f09d09a5c470d4b47b6666b670b03ee895b2ce2c7f6c58eebfcd1a7a6e53ef16fca46c59bbcd419f7abee77b0bb35ff152b750fe37830f4c55369922c5d123316f6dde753b76d26a7b0e85cd447cc6488fb4fc9a594bfc0302ccad1a",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "ffffffffffffffffea00000066020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "thumbstick_legacy.cfg",
+      "trailingHex": "78dab590416fc2300c85ef95fa1f2cce88de9176b0da8e45b0ad7303aca72894ac8bc6e8d48469fc7ba85541815df1c52fc9a7e7f845d1c3dd2a0ca208d0b9bab4da1b688cde80feb30e7c0dbfb6f1bbee3c62904ecfba3170ac31a09ae552c453550ccffabdd574ab99214962324989f94eb3fba2378f078c61812a17493a6cc5e32b2d9112d6f38c5b814bee9990f1132b9412e3696b77cfcc9cf150fde8b572de965f2eaeb71fb68281ffdc7daff84a6d4ca5cbfd200cc26065b76b5ee91c4ff77778c64ccdc44b8af41f56f4b666347f9b23a5c99529f54cdbb02ed15bb038257631ff00b5daac2b",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "fffffffffffffffff00000006c020000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "thumbstick_legacysouthpaw.cfg",
+      "trailingHex": "78dab590416fc2300c85ef95fa1f2cce88de9138586d071165ebd200eb290a252bd118454dba8d7fbfd5aaa0c0aef8e2e7e4d3b3fc8260f2b0f2bd2000b4b62a8c721a6aadf6a07e8c0557c197a95dd3cd2302f9f95bd51afe6a0c28934cb0702ef3e145bfb59adf6b62b8e06c3a8d39f19d26f7556f1f2d18c30a65c6a278d88aa717be461e915ea6d4725c534f990867a450080ce7addd2333b3da4179545b699d293e6c581dde4d0903b76b3e37f424f7ba54c5c9568ddb1dd5f7c0f77c6f630e5b3aed124d77032c3095097b8e91ff87e5bdeb09cd5e97c8e3e8c634e999b6a15da3f7607e4eaeb7ff179153af8f",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "headerHex": "ffffffffffffffff2600000026000000ffffffffffffffff",
+      "kind": "opaque",
+      "name": "gpad_common_mp",
+      "trailingHex": "436f6d70696c6564207573696e67205a6f6e65546f6f6c2062792052656b74496e61746f722e",
+      "type": 36,
+      "typeName": "RAWFILE"
+    },
+    {
+      "type": 10,
+      "typeName": "IMAGE",
+      "kind": "opaque",
+      "headerHex": "ffffffffffffffff030001000000000004000000040000000100010001000000ffffffffffffffff",
+      "name": "gamefonts_gamepad_xb1",
+      "trailingHex": "00000000000000000000000000000000"
+    },
+    {
+      "type": 10,
+      "typeName": "IMAGE",
+      "kind": "opaque",
+      "headerHex": "ffffffffffffffff030001000000000004000000040000000100010001000000ffffffffffffffff",
+      "name": "gamefonts_gamepad_ps5",
+      "trailingHex": "00000000000000000000000000000000"
+    },
+    {
+      "type": 5,
+      "typeName": "MATERIAL",
+      "kind": "opaque",
+      "headerHex": "ffffffffffffffff002f01010000000000000000000000000000000000000000ffffffff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000103040000001d00003000000000ffffffffffffffff0000000000000000ffffffffffffffff",
+      "name": "fonts/gamefonts_gamepad_xb1",
+      "trailingHex": "6591121802000ee0",
+      "textureDefsHex": [
+        "4110aba06370e2003d01003000000000"
+      ]
+    },
+    {
+      "type": 5,
+      "typeName": "MATERIAL",
+      "kind": "opaque",
+      "headerHex": "ffffffffffffffff002f01010000000000000000000000000000000000000000ffffffff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000103040000001d00003000000000ffffffffffffffff0000000000000000ffffffffffffffff",
+      "name": "fonts/gamefonts_gamepad_ps5",
+      "trailingHex": "6591121802000ee0",
+      "textureDefsHex": [
+        "4110aba06370e2004501003000000000"
+      ]
+    }
+  ],
+  "streamHeader": {
+    "sizes": [
+      [
+        6262,
+        0
+      ],
+      [
+        1248,
+        0
+      ],
+      [
+        0,
+        5067
+      ]
+    ]
+  }
+}

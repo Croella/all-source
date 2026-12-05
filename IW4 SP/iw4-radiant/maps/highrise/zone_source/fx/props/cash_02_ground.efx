@@ -1,0 +1,27 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnOneShot 1 0;
+	spawnRange 0 1500;
+	spawnFrustumCullRadius 50;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 5000 2000;
+	spawnOrgX 0.2 0;
+	spawnOffsetRadius 0 10;
+	spawnOffsetHeight 0 10;
+	spawnAnglePitch 360 -720;
+	spawnAngleYaw 90 0;
+	spawnAngleRoll 90 0;
+	initialRot 360 -720;
+	gravity 5 15;
+	sortOrder 16;
+	lightingFrac 0.498039;
+	runner
+	{
+		"props/cash_02a_ground"
+		"props/cash_02b_ground"
+	};
+}

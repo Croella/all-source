@@ -1,0 +1,16 @@
+﻿  pch.cpp
+  callingcards.cpp
+  component_loader.cpp
+  dllmain.cpp
+  dvar_timers.cpp
+  gamescript.cpp
+  game_console.cpp
+  killcam.cpp
+  main_loop.cpp
+  menus.cpp
+  scheduler.cpp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 2951 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  t5-redux.vcxproj -> C:\Users\Lurkz\Desktop\t5-hub\t5-redux\Release\t5-redux.dll

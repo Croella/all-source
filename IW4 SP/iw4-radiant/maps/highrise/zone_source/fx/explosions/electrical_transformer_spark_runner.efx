@@ -1,0 +1,28 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags;
+	flags runRelToOffset spawnRelative spawnOffsetCylinder useCollision;
+	spawnOneShot 1 0;
+	spawnDelayMsec 0 400;
+	lifeSpanMsec 1000 0;
+	spawnOrgX 30 0;
+	spawnOffsetRadius 15 0;
+	gravity 5 15;
+	velGraph0X 1 { { 0 150 0.142857 27.4538 0.285714 3.72519 0.428571 0.597797 0.571429 0.448348 0.714286 0.298899 0.857143 0.149449 1 0 } { 0 150 0.142857 27.4538 0.285714 3.72519 0.428571 0.597797 0.571429 0.448348 0.714286 0.298899 0.857143 0.149449 1 0 } };
+	velGraph0Y 1 { { 0 50 0.142857 27.9177 0.285714 21.5467 0.428571 23.7081 0.571429 10.7469 0.714286 28.3174 0.857143 21.4677 1 50 } { 0 50 0.142857 27.9177 0.285714 21.5467 0.428571 23.7081 0.571429 10.7469 0.714286 28.3174 0.857143 21.4677 1 50 } };
+	velGraph0Z 1 { { 0 50 0.142857 19.0766 0.285714 27.6032 0.428571 26.0501 0.571429 38.1833 0.714286 19.522 0.857143 9.41126 1 12.201 } { 0 50 0.142857 19.0766 0.285714 27.6032 0.428571 26.0501 0.571429 38.1833 0.714286 19.522 0.857143 9.41126 1 12.201 } };
+	velGraph1Z 1 { { 0 -50 0.142857 -9.40927 0.285714 -5.02608 0.428571 -4.02086 0.571429 -3.01565 0.714286 -2.01043 0.857143 -1.00522 1 -3.72529e-07 } { 0 -50 0.142857 -9.40927 0.285714 -5.02608 0.428571 -4.02086 0.571429 -3.01565 0.714286 -2.01043 0.857143 -1.00522 1 -3.72529e-07 } };
+	collRadius 2;
+	sortOrder 5;
+	runner
+	{
+		"explosions/electrical_transformer_sparks_a"
+		"explosions/electrical_transformer_sparks_c"
+		"explosions/electrical_transformer_sparks_d"
+		"explosions/electrical_transformer_sparks_e"
+		"explosions/electrical_transformer_sparks_e"
+		"explosions/electrical_transformer_sparks_e"
+	};
+}

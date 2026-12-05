@@ -1,0 +1,3 @@
+[submodule "deps/xexutils"]
+	path = deps/xexutils
+	url = https://github.com/ClementDreptin/XexUtils

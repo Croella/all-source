@@ -1,0 +1,61 @@
+// test.menu: a script menu.
+// In the level script: precachemenu( "test" ); before _load::main(), then
+//   level.player openpopupmenu( "test" );
+//   level.player waittill( "menuresponse", menu, response );   // "yes" / "no" below
+// (as common_scripts\_elevator.gsc does with elevator_floor_selector)
+#include "ui/menudef.h"
+
+{
+	menuDef
+	{
+		name "test"
+		rect -150 -60 300 120 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_CENTER
+		style WINDOW_STYLE_SHADER
+		popup
+		backcolor 0 0 0 0.75
+		background "weapon_eotech_2_lense_col"
+		onESC { scriptMenuResponse "no"; close self; }
+
+		itemDef
+		{
+			rect 0 10 300 30
+			decoration
+			visible 1
+			forecolor 1 1 1 1
+			text "test"
+			textfont UI_FONT_DEFAULT
+			textalign ITEM_ALIGN_MIDDLE_CENTER
+			textscale 0.5
+		}
+		itemDef
+		{
+			type ITEM_TYPE_BUTTON
+			rect 20 70 120 30
+			style WINDOW_STYLE_FILLED
+			visible 1
+			forecolor 1 1 1 1
+			backcolor 0.2 0.2 0.2 1
+			text "Yes"
+			textalign ITEM_ALIGN_MIDDLE_CENTER
+			textscale 0.4
+			mouseEnter { setItemColor self backcolor 0.4 0.4 0.4 1; }
+			mouseExit { setItemColor self backcolor 0.2 0.2 0.2 1; }
+			action { play "mouse_click"; scriptMenuResponse "yes"; close self; }
+		}
+		itemDef
+		{
+			type ITEM_TYPE_BUTTON
+			rect 160 70 120 30
+			style WINDOW_STYLE_FILLED
+			visible 1
+			forecolor 1 1 1 1
+			backcolor 0.2 0.2 0.2 1
+			text "No"
+			textalign ITEM_ALIGN_MIDDLE_CENTER
+			textscale 0.4
+			mouseEnter { setItemColor self backcolor 0.4 0.4 0.4 1; }
+			mouseExit { setItemColor self backcolor 0.2 0.2 0.2 1; }
+			action { play "mouse_click"; scriptMenuResponse "no"; close self; }
+		}
+	}
+}

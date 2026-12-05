@@ -1,0 +1,46 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags useRandVel0;
+	flags runRelToSpawn spawnRelative useCollision;
+	spawnOneShot 1 0;
+	spawnRange 0 1500;
+	spawnFrustumCullRadius 25;
+	spawnDelayMsec 0 100;
+	lifeSpanMsec 100 100;
+	spawnOffsetRadius 100 0;
+	spawnOffsetHeight 100 0;
+	initialRot 0 360;
+	gravity -5 0;
+	velGraph0Y 1 { { 0 -9.80402 1 -58.82 } { 0 49.02 1 107.84 } };
+	velGraph0Z 1 { { 0 29.42 1 88.24 } { 0 -29.42 1 -78.44 } };
+	emitDist 1 0;
+	sortOrder 20;
+	runner
+	{
+		"props/electricbox_large"
+	};
+}
+{
+	name "elem1";
+	editorFlags useRandVel0;
+	flags runRelToSpawn spawnRelative useCollision;
+	spawnOneShot 1 1;
+	spawnRange 0 1500;
+	spawnFrustumCullRadius 25;
+	spawnDelayMsec 1000 1500;
+	lifeSpanMsec 100 100;
+	spawnOffsetRadius 100 0;
+	spawnOffsetHeight 100 0;
+	initialRot 0 360;
+	gravity -5 0;
+	velGraph0Y 1 { { 0 -9.80402 1 -58.82 } { 0 49.02 1 107.84 } };
+	velGraph0Z 1 { { 0 29.42 1 88.24 } { 0 -29.42 1 -78.44 } };
+	emitDist 1 0;
+	sortOrder 20;
+	runner
+	{
+		"props/electricbox_small"
+	};
+}

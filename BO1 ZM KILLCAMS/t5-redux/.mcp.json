@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "t5mp-pdb": {
+      "type": "http",
+      "url": "http://127.0.0.1:13337/mcp"
+    },
+    "t5sp-latest": {
+      "type": "http",
+      "url": "http://127.0.0.1:13338/mcp"
+    }
+  }
+}

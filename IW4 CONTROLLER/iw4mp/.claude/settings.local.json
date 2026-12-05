@@ -1,0 +1,8 @@
+{
+  "enabledMcpjsonServers": [
+    "iw4mp-pdb",
+    "iw4mp_2012",
+    "iw4mp_2013"
+  ],
+  "enableAllProjectMcpServers": true
+}

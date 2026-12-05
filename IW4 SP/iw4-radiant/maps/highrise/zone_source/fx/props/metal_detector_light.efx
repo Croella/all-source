@@ -1,0 +1,51 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags;
+	flags runRelToEffect spawnRelative;
+	spawnOneShot 1 0;
+	spawnFrustumCullRadius 30;
+	spawnDelayMsec 1 0;
+	lifeSpanMsec 1000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	elasticity 1 0;
+	atlasIndex 0;
+	atlasFps 1;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 1 0 0 0.5 1 0 0 1 1 0 0 } { 0 1 0 0 0.5 1 0 0 1 1 0 0 } };
+	alphaGraph 1 { { 0 0 0.5 0.960784 1 0 } { 0 0 0.5 0.960784 1 0 } };
+	rotGraph 1 { { 0 0 0.5 0 1 0 } { 0 0 0.5 0 1 0 } };
+	sizeGraph0 1 { { 0 30 0.5 30 1 30 } { 0 30 0.5 30 1 30 } };
+	scaleGraph 1 { { 0 0 0.5 0 1 0 } { 0 0 0.5 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_ir_tape"
+	};
+}
+{
+	name "elem1";
+	editorFlags;
+	flags runRelToEffect spawnRelative;
+	spawnOneShot 1 0;
+	spawnFrustumCullRadius 60;
+	spawnDelayMsec 1 0;
+	lifeSpanMsec 1000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	elasticity 1 0;
+	colorGraph 1 { { 0 1 0 0 0.142857 1 0 0 0.285714 1 0 0 0.428571 1 0 0 0.571429 1 0 0 0.714286 1 0 0 0.857143 1 0 0 1 1 0 0 } { 0 1 0 0 0.142857 1 0 0 0.285714 1 0 0 0.428571 1 0 0 0.571429 1 0 0 0.714286 1 0 0 0.857143 1 0 0 1 1 0 0 } };
+	alphaGraph 1 { { 0 1 0.142857 1 0.285714 1 0.428571 1 0.571429 1 0.714286 1 0.857143 1 1 1 } { 0 1 0.142857 1 0.285714 1 0.428571 1 0.571429 1 0.714286 1 0.857143 1 1 1 } };
+	rotGraph 1 { { 0 0 0.142857 0 0.285714 0 0.428571 0 0.571429 0 0.714286 0 0.857143 0 1 0 } { 0 0 0.142857 0 0.285714 0 0.428571 0 0.571429 0 0.714286 0 0.857143 0 1 0 } };
+	sizeGraph0 1 { { 0 0 0.142857 300 0.285714 300 0.428571 300 0.571429 300 0.714286 300 0.857143 300 1 0 } { 0 0 0.142857 300 0.285714 300 0.428571 300 0.571429 300 0.714286 300 0.857143 300 1 0 } };
+	scaleGraph 1 { { 0 1.5 0.142857 1.5 0.285714 1.5 0.428571 1.5 0.571429 1.5 0.714286 1.5 0.857143 1.5 1 1.5 } { 0 1.5 0.142857 1.5 0.285714 1.5 0.428571 1.5 0.571429 1.5 0.714286 1.5 0.857143 1.5 1 1.5 } };
+	emitDist 1 0;
+	sortOrder 5;
+	light;
+}

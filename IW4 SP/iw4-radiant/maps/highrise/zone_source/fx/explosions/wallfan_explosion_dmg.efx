@@ -1,0 +1,52 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags useRandVel0;
+	flags runRelToSpawn spawnRelative useCollision;
+	spawnOneShot 1 0;
+	spawnRange 0 1500;
+	spawnFrustumCullRadius 25;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 100 100;
+	spawnOffsetRadius 100 0;
+	spawnOffsetHeight 100 0;
+	initialRot 0 360;
+	gravity -5 0;
+	velGraph0Y 1 { { 0 -9.80402 1 -58.82 } { 0 49.02 1 107.84 } };
+	velGraph0Z 1 { { 0 29.42 1 88.24 } { 0 -29.42 1 -78.44 } };
+	emitDist 1 0;
+	sortOrder 20;
+	runner
+	{
+		"props/electricbox_small"
+	};
+}
+{
+	name "elem1";
+	editorFlags useRandVel0;
+	flags runRelToSpawn spawnRelative spawnFrustumCull useCollision modelUsesPhysics;
+	spawnOneShot 0 0;
+	spawnRange 0 1200;
+	fadeInRange 1000 200;
+	spawnFrustumCullRadius 200;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 15000 0;
+	spawnOffsetRadius 0.25 0;
+	spawnOffsetHeight 1 0;
+	spawnAngleYaw 90 0;
+	gravity 100 0;
+	elasticity 0.01 0.09;
+	velGraph0X 1 { { 0 75 1 20.8134 } { 0 150 1 20.8134 } };
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	scaleGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	emitDist 1 0;
+	sortOrder 5;
+	model
+	{
+		"cs_wallfan1_cage_front"
+	};
+}

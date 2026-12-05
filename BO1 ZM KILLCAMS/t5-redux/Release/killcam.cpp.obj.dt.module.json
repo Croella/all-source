@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Release\\killcam.obj",
+            "outputs": [
+                "Release\\killcam.cpp.obj.dt.module.json",
+                "Release\\killcam.cpp.obj.dt.d.json",
+                "Release\\t5-redux.pch"
+            ],
+            "requires": []
+        }
+    ]
+}

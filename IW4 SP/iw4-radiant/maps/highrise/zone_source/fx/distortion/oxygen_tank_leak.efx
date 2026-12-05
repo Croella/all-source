@@ -1,0 +1,72 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags looping useRandVel0;
+	flags runRelToEffect spawnRelative spawnFrustumCull;
+	spawnLooping 50 7;
+	spawnRange 0 1200;
+	fadeInRange 1000 200;
+	spawnFrustumCullRadius 32;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 300 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot 360 -720;
+	elasticity 1 0;
+	atlasBehavior startRandom;
+	atlasIndex 0;
+	atlasFps 0;
+	atlasLoopCount 1;
+	atlasColIndexBits 3;
+	atlasRowIndexBits 2;
+	atlasEntryCount 32;
+	velGraph0X 1 { { 0 150 1 41.6268 } { 0 300 1 41.6268 } };
+	colorGraph 1 { { 0 0.752941 0.752941 0.752941 1 0.752941 0.752941 0.752941 } { 0 0.752941 0.752941 0.752941 1 0.752941 0.752941 0.752941 } };
+	alphaGraph 1 { { 0 0.32549 1 0 } { 0 0.32549 1 0 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 11.2987 1 60 } { 0 11.2987 1 60 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	lightingFrac 0.698039;
+	billboardSprite
+	{
+		"gfx_smk_white_atlas_z3"
+	};
+}
+{
+	name "elem1";
+	editorFlags looping useRandVel0 useRandSize1;
+	flags runRelToEffect spawnRelative spawnFrustumCull nonUniformScale;
+	spawnLooping 50 7;
+	spawnRange 0 500;
+	spawnFrustumCullRadius 32;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 200 0;
+	spawnOrgX 10 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	initialRot 90 0;
+	elasticity 1 0;
+	atlasBehavior loopOnlyNTimes;
+	atlasIndex 0;
+	atlasFps 144;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	velGraph0X 1 { { 0 150 1 41.6268 } { 0 300 1 41.6268 } };
+	colorGraph 1 { { 0 0 0 1 0.5 0.462745 0.462745 1 1 0 0 1 } { 0 0 0 1 0.5 0.462745 0.462745 1 1 0 0 1 } };
+	alphaGraph 1 { { 0 1 0.5 1 1 1 } { 0 1 0.5 1 1 1 } };
+	rotGraph 1 { { 0 0 0.5 0 1 0 } { 0 0 0.5 0 1 0 } };
+	sizeGraph0 1 { { 0 22.2078 0.5 41.1039 1 60 } { 0 22.2078 0.5 41.1039 1 60 } };
+	sizeGraph1 1 { { 0 4.67533 0.5 6.71783 1 16.7533 } { 0 2.72727 0.5 5.17024 1 15.1948 } };
+	scaleGraph 1 { { 0 0 0.5 0 1 0 } { 0 0 0.5 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	tail
+	{
+		"gfx_distortion_heat_far"
+	};
+}

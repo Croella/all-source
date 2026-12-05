@@ -1,0 +1,59 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags useRandVel0 useRandVel1;
+	flags runRelToEffect spawnRelative spawnFrustumCull dieOnTouch;
+	spawnOneShot 1 0;
+	spawnRange 0 100;
+	spawnFrustumCullRadius 100;
+	spawnDelayMsec 1 0;
+	lifeSpanMsec 5000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	spawnAngleYaw 180 0;
+	spawnAngleRoll -45 0;
+	angleVelPitch -233 466;
+	angleVelYaw -233 466;
+	angleVelRoll -233 466;
+	gravity 100 0;
+	elasticity 0.5 0;
+	velGraph0X 1 { { 0 25 1 25 } { 0 2.99043 1 2.51196 } };
+	velGraph1Z 1 { { 0 50 1 0 } { 0 0 1 0 } };
+	fxOnImpact "shellejects/saw_link_resting";
+	emitDist 1 0;
+	sortOrder 5;
+	runner
+	{
+		"shellejects/saw_link_view_blurred01"
+		"shellejects/saw_link_view_blurred02"
+		"shellejects/saw_link_view_blurred03"
+	};
+}
+{
+	name "elem1";
+	editorFlags useRandVel0;
+	flags runRelToEffect spawnRelative spawnFrustumCull useCollision dieOnTouch;
+	spawnOneShot 1 0;
+	spawnRange 0 100;
+	spawnFrustumCullRadius 100;
+	spawnDelayMsec 1 0;
+	lifeSpanMsec 5000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	spawnAngleYaw 180 0;
+	angleVelPitch -233 466;
+	angleVelYaw -233 466;
+	angleVelRoll -233 466;
+	gravity 100 0;
+	elasticity 0.5 0;
+	velGraph0X 1 { { 0 100 1 100 } { 0 82.7752 1 83.732 } };
+	collRadius 2;
+	fxOnImpact "shellejects/rifle_resting";
+	emitDist 1 0;
+	sortOrder 5;
+	runner
+	{
+		"shellejects/rifle_view"
+	};
+}

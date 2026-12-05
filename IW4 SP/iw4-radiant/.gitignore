@@ -1,0 +1,6 @@
+build/
+*.user
+imgui.ini
+# tool backups (iw4r_zone stockcontents, Fix Skeletons for IW4)
+*.bak
+*.orig

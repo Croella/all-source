@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/deps/">
+    <Project Path="deps/asmjit.vcxproj" Id="2fddcd59-2cac-4d39-b437-2a5dd96da50e" />
+  </Folder>
+  <Project Path="t10-discord-proxy/t10-discord-proxy.vcxproj" Id="5a2d1220-86fb-416e-af58-31fa1a1bd9bb" />
+</Solution>

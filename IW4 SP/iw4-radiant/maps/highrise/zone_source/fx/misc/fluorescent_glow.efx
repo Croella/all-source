@@ -1,0 +1,94 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags looping;
+	flags runRelToEffect spawnRelative spawnFrustumCull nonUniformScale;
+	spawnLooping 100 0;
+	spawnRange 0 900;
+	fadeInRange 700 200;
+	spawnFrustumCullRadius 30;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 100 0;
+	elasticity 1 0;
+	atlasIndex 0;
+	atlasFps 1;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 0.909804 1 0.992157 1 0.909804 1 0.992157 } { 0 0.909804 1 0.992157 1 0.909804 1 0.992157 } };
+	alphaGraph 1 { { 0 0.176471 1 0.160784 } { 0 0.176471 1 0.160784 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 75 1 75 } { 0 75 1 75 } };
+	sizeGraph1 1 { { 0 50 1 50 } { 0 50 1 50 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_spotlight_lensflare_rainbow_z5_eye10"
+	};
+}
+{
+	name "elem1";
+	editorFlags looping;
+	flags runRelToEffect spawnRelative spawnFrustumCull nonUniformScale;
+	spawnLooping 100 0;
+	spawnRange 0 900;
+	fadeInRange 700 200;
+	spawnFrustumCullRadius 30;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 100 0;
+	spawnOrgZ -20 0;
+	elasticity 1 0;
+	atlasIndex 0;
+	atlasFps 1;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 0.909804 1 0.992157 1 0.909804 1 0.992157 } { 0 0.909804 1 0.992157 1 0.909804 1 0.992157 } };
+	alphaGraph 1 { { 0 0.176471 1 0.160784 } { 0 0.176471 1 0.160784 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 75 1 75 } { 0 75 1 75 } };
+	sizeGraph1 1 { { 0 50 1 50 } { 0 50 1 50 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_spotlight_lensflare_rainbow_z5_eye10"
+	};
+}
+{
+	name "elem2";
+	editorFlags looping;
+	flags runRelToEffect spawnRelative spawnFrustumCull nonUniformScale;
+	spawnLooping 100 0;
+	spawnRange 0 900;
+	fadeInRange 700 200;
+	spawnFrustumCullRadius 30;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 100 0;
+	spawnOrgZ 20 0;
+	elasticity 1 0;
+	atlasIndex 0;
+	atlasFps 1;
+	atlasLoopCount 1;
+	atlasColIndexBits 0;
+	atlasRowIndexBits 0;
+	atlasEntryCount 1;
+	colorGraph 1 { { 0 0.909804 1 0.992157 1 0.909804 1 0.992157 } { 0 0.909804 1 0.992157 1 0.909804 1 0.992157 } };
+	alphaGraph 1 { { 0 0.176471 1 0.168627 } { 0 0.176471 1 0.168627 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 75 1 75 } { 0 75 1 75 } };
+	sizeGraph1 1 { { 0 50 1 50 } { 0 50 1 50 } };
+	scaleGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	emitDist 1 0;
+	sortOrder 5;
+	billboardSprite
+	{
+		"gfx_spotlight_lensflare_rainbow_z5_eye10"
+	};
+}

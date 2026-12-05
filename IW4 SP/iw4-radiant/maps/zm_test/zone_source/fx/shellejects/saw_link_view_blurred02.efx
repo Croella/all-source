@@ -1,0 +1,163 @@
+iwfx 2
+
+{
+	name "elem0";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull useCollision dieOnTouch;
+	spawnOneShot 1 0;
+	spawnRange 0 100;
+	spawnFrustumCullRadius 100;
+	spawnDelayMsec 0 0;
+	lifeSpanMsec 5000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	spawnAngleYaw 180 0;
+	spawnAngleRoll -45 0;
+	angleVelPitch -400 0;
+	angleVelYaw -400 0;
+	angleVelRoll -400 0;
+	gravity 100 0;
+	elasticity 0.5 0;
+	velGraph0X 1 { { 0 25 1 25 } { 0 25 1 25 } };
+	velGraph1Z 1 { { 0 40 1 0 } { 0 40 1 0 } };
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	scaleGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	fxOnImpact "shellejects/saw_link_resting";
+	emitDist 1 0;
+	sortOrder 5;
+	model
+	{
+		"fx_bullet_chain_blur"
+	};
+}
+{
+	name "elem1";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull useCollision dieOnTouch;
+	spawnOneShot 1 0;
+	spawnRange 0 100;
+	spawnFrustumCullRadius 100;
+	spawnDelayMsec 2 0;
+	lifeSpanMsec 5000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	spawnAngleYaw 180 0;
+	spawnAngleRoll -45 0;
+	angleVelPitch -400 0;
+	angleVelYaw -400 0;
+	angleVelRoll -400 0;
+	gravity 100 0;
+	elasticity 0.5 0;
+	velGraph0X 1 { { 0 25 1 25 } { 0 25 1 25 } };
+	velGraph1Z 1 { { 0 40 1 0 } { 0 40 1 0 } };
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	scaleGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	emitDist 1 0;
+	sortOrder 5;
+	model
+	{
+		"fx_bullet_chain_blur"
+	};
+}
+{
+	name "elem2";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull useCollision dieOnTouch;
+	spawnOneShot 1 0;
+	spawnRange 0 100;
+	spawnFrustumCullRadius 100;
+	spawnDelayMsec 4 0;
+	lifeSpanMsec 5000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	spawnAngleYaw 180 0;
+	spawnAngleRoll -45 0;
+	angleVelPitch -400 0;
+	angleVelYaw -400 0;
+	angleVelRoll -400 0;
+	gravity 100 0;
+	elasticity 0.5 0;
+	velGraph0X 1 { { 0 25 1 25 } { 0 25 1 25 } };
+	velGraph1Z 1 { { 0 40 1 0 } { 0 40 1 0 } };
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	scaleGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	emitDist 1 0;
+	sortOrder 5;
+	model
+	{
+		"fx_bullet_chain_blur"
+	};
+}
+{
+	name "elem3";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull useCollision dieOnTouch;
+	spawnOneShot 1 0;
+	spawnRange 0 100;
+	spawnFrustumCullRadius 100;
+	spawnDelayMsec 6 0;
+	lifeSpanMsec 5000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	spawnAngleYaw 180 0;
+	spawnAngleRoll -45 0;
+	angleVelPitch -400 0;
+	angleVelYaw -400 0;
+	angleVelRoll -400 0;
+	gravity 100 0;
+	elasticity 0.5 0;
+	velGraph0X 1 { { 0 25 1 25 } { 0 25 1 25 } };
+	velGraph1Z 1 { { 0 40 1 0 } { 0 40 1 0 } };
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	scaleGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	emitDist 1 0;
+	sortOrder 5;
+	model
+	{
+		"fx_bullet_chain_blur"
+	};
+}
+{
+	name "elem4";
+	editorFlags;
+	flags runRelToEffect spawnRelative spawnFrustumCull useCollision dieOnTouch;
+	spawnOneShot 1 0;
+	spawnRange 0 100;
+	spawnFrustumCullRadius 100;
+	spawnDelayMsec 8 0;
+	lifeSpanMsec 5000 0;
+	spawnOffsetRadius 1 0;
+	spawnOffsetHeight 1 0;
+	spawnAngleYaw 180 0;
+	spawnAngleRoll -45 0;
+	angleVelPitch -400 0;
+	angleVelYaw -400 0;
+	angleVelRoll -400 0;
+	gravity 100 0;
+	elasticity 0.5 0;
+	velGraph0X 1 { { 0 25 1 25 } { 0 25 1 25 } };
+	velGraph1Z 1 { { 0 40 1 0 } { 0 40 1 0 } };
+	colorGraph 1 { { 0 1 1 1 1 1 1 1 } { 0 1 1 1 1 1 1 1 } };
+	alphaGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	rotGraph 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	sizeGraph0 1 { { 0 0 1 0 } { 0 0 1 0 } };
+	scaleGraph 1 { { 0 1 1 1 } { 0 1 1 1 } };
+	emitDist 1 0;
+	sortOrder 5;
+	model
+	{
+		"fx_bullet_chain_blur"
+	};
+}

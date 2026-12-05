@@ -1,0 +1,17 @@
+// Embeds the controller HUD .iwi textures directly into this DLL as Win32
+// BINARY resources, ported from simasce_carrera-iw4_controller's
+// IW4_Controller.rc. serenity/runtime_materials.cpp reads these directly
+// via ResourceReader to build D3D9 textures/materials at runtime -- no
+// zone file, no file-I/O redirect, nothing needs to be installed alongside
+// the game.
+#include "serenity/resources.h"
+#include <winres.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDR_GAMEFONTS_GAMEPAD_360_IWI      BINARY  "serenity\\assets\\gamefonts_gamepad_360.iwi"
+IDR_GAMEFONTS_GAMEPAD_PS3_IWI      BINARY  "serenity\\assets\\gamefonts_gamepad_ps3.iwi"
+IDR_HUD_DPAD_PS3_IWI               BINARY  "serenity\\assets\\hud_dpad_ps3.iwi"
+IDR_GAMEFONTS_GAMEPAD_XB1_IWI      BINARY  "serenity\\assets\\gamefonts_gamepad_xb1.iwi"
+IDR_GAMEFONTS_GAMEPAD_PS5_IWI      BINARY  "serenity\\assets\\gamefonts_gamepad_ps5.iwi"
+IDR_HUD_DPAD_PS5_IWI               BINARY  "serenity\\assets\\hud_dpad_ps5.iwi"

@@ -1,0 +1,155 @@
+{
+	menuDef
+	{
+		name			"redux_killcam"
+		rect			0 0 640 480 4 4
+		visible			when( dvarBool( "ui_redux_killcam" ) )
+		decoration
+
+		itemDef
+		{
+			name		"top_bar"
+			rect		0 0 640 70 4 4
+			style		1
+			backcolor	0 0 0 0.4
+			visible		1
+			decoration
+		}
+
+		itemDef
+		{
+			name		"bottom_bar"
+			rect		0 410 640 70 4 4
+			style		1
+			backcolor	0 0 0 0.4
+			visible		1
+			decoration
+		}
+
+		itemDef
+		{
+			type		1
+			name		"title"
+			rect		0 34 640 30 4 4
+			textfont	2
+			textscale	0.5
+			textalign	1
+			textstyle	3
+			forecolor	1 1 1 0.5
+			text		"FINAL KILLCAM"
+			visible		1
+			decoration
+		}
+
+		itemDef
+		{
+			type		1
+			name		"tenthstimer"
+			rect		0 60 640 30 4 4
+			textfont	2
+			textscale	0.5
+			textalign	1
+			textstyle	3
+			forecolor	1 1 1 0.5
+			exp			text( dvarString( "ui_killcamtimer" ) )
+			visible		when( dvarBool( "show_killcam_timer" ) )
+			decoration
+		}
+
+		// calling card, laid out like MP's playercard. Card art, rank icons and emblems are MP's,
+		// built by t5-redux from the shared iwds. Everything is set with dvars:
+		//   ui_card_bg        calling card   emblem_bg_*  (e.g. emblem_bg_zombies01)
+		//   ui_card_name      top row
+		//   ui_card_clantag   bottom row, left (e.g. [elmo])
+		//   ui_card_rank      bottom row, middle, before the rank icon (e.g. 47)
+		//   ui_card_rankicon  rank icon      rank_*       (e.g. rank_comm_128, rank_prestige_15_128)
+		//   ui_card_extra     bottom row, right (MP shows a number here)
+		// Card: 204x44 (MP's ~4.6:1) at x -102..102, y 414..458, on the bottom bar. horzAlign 2 (center) keeps
+		// everything from stretching on widescreen. Image items need "type 2" first and "style 3".
+		// textalign: 4 = left, 6 = right, both vertically centered in the item's rect.
+
+		itemDef
+		{
+			type		2
+			name		"card_bg"
+			rect		-102 414 204 44 2 4
+			style		3
+			forecolor	1 1 1 1
+			exp			material( dvarString( "ui_card_bg" ) )
+			visible		1
+			decoration
+		}
+
+		itemDef
+		{
+			type		1
+			name		"card_name"
+			rect		-60 417 128 14 2 4
+			textfont	1
+			textscale	0.26
+			textalign	4
+			textstyle	3
+			forecolor	1 1 1 1
+			exp			text( dvarString( "ui_card_name" ) )
+			visible		1
+			decoration
+		}
+
+		itemDef
+		{
+			type		1
+			name		"card_clantag"
+			rect		-60 440 60 14 2 4
+			textfont	1
+			textscale	0.24
+			textalign	4
+			textstyle	3
+			forecolor	0.85 0.85 0.85 1
+			exp			text( "[" + dvarString( "ui_card_clantag" ) + "]" )
+			visible		when( dvarString( "ui_card_clantag" ) != "" )
+			decoration
+		}
+
+		itemDef
+		{
+			type		1
+			name		"card_rank"
+			rect		-26 440 29 14 2 4
+			textfont	1
+			textscale	0.24
+			textalign	6
+			textstyle	3
+			forecolor	1 1 1 1
+			exp			text( dvarString( "ui_card_rank" ) )
+			visible		1
+			decoration
+		}
+
+		itemDef
+		{
+			type		2
+			name		"card_rankicon"
+			rect		5 441 12 12 2 4
+			style		3
+			forecolor	1 1 1 1
+			exp			material( dvarString( "ui_card_rankicon" ) )
+			visible		when( dvarString( "ui_card_rankicon" ) != "" )
+			decoration
+		}
+
+		itemDef
+		{
+			type		1
+			name		"card_extra"
+			rect		34 440 60 14 2 4
+			textfont	1
+			textscale	0.24
+			textalign	6
+			textstyle	3
+			forecolor	1 1 1 1
+			exp			text( dvarString( "ui_card_extra" ) )
+			visible		1
+			decoration
+		}
+	}
+}
