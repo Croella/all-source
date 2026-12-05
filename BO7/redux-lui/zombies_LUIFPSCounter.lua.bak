@@ -1,0 +1,1123 @@
+local __ORIG = "\27\76\74\132\24\114\0\2\6\0\5\0\12\12\6\3\55\2\0\0\60\2\1\2\60\2\2\2\60\2\3\2\18\4\0\0\18\5\1\0\69\2\3\1\18\4\0\0\60\2\4\0\18\5\1\0\69\2\3\1\78\0\1\0\21\83\101\116\117\112\70\80\83\67\111\117\110\116\101\114\10\105\110\105\116\11\115\117\112\101\114\18\85\73\70\80\83\67\111\117\110\116\101\114\9\76\85\73\1\1\1\1\1\1\1\2\2\2\2\3\146\1\3\0\4\0\8\0\16\16\0\11\55\0\0\0\55\1\0\0\60\1\2\1\55\3\0\0\60\3\3\3\69\1\2\2\64\1\1\0\55\0\0\0\60\0\1\0\52\1\5\0\64\1\4\0\55\0\0\0\60\0\1\0\39\1\7\0\64\1\6\0\78\0\1\0\19\76\85\73\70\80\83\67\111\117\110\116\101\114\8\105\100\0\10\105\110\105\116\15\85\73\69\108\101\109\101\110\116\11\67\108\97\115\115\18\85\73\70\80\83\67\111\117\110\116\101\114\9\76\85\73\3\3\3\3\3\3\3\6\6\9\6\11\11\11\11\11\0"
+local __ARGS = {...}
+do
+local function L(s) end
+local function uleb(n) local t = {} repeat local b = n % 128; n = math.floor(n / 128); if n > 0 then b = b + 128 end; t[#t+1] = string.char(b) until n == 0; return table.concat(t) end
+local HC = {}
+local function H(hex, kind)
+  kind = kind or 0
+  local ck = hex .. ":" .. kind
+  if HC[ck] then return HC[ck] end
+  local h = hex:gsub("^0*", ""); h = string.rep("0", 16 - #h) .. h
+  local b8 = {}
+  for i = 8, 1, -1 do b8[#b8+1] = string.char(tonumber(h:sub(i*2-1, i*2), 16)) end
+  local kgc = string.char(4, kind) .. table.concat(b8)
+  local bc = string.char(0x28, 0, 0, 0) .. string.char(0x4d, 0, 2, 0)
+  local body = string.char(0, 0, 2, 0) .. uleb(1) .. uleb(0) .. uleb(2) .. bc .. kgc
+  local chunk = string.char(27) .. "LJ" .. string.char(0x84) .. uleb(0x1a) .. uleb(#body) .. body .. string.char(0)
+  local f = assert(load(chunk))
+  HC[ck] = f()
+  return HC[ck]
+end
+-- the payload-less hash constant the game's bytecode writes as kind byte 0x80|kind (#ref3 in proto 14 below)
+local function HREF(kind)
+  local bc = string.char(0x28, 0, 0, 0) .. string.char(0x4d, 0, 2, 0)
+  local body = string.char(0, 0, 2, 0) .. uleb(1) .. uleb(0) .. uleb(2) .. bc .. string.char(4, 0x80 + kind)
+  local chunk = string.char(27) .. "LJ" .. string.char(0x84) .. uleb(0x1a) .. uleb(#body) .. body .. string.char(0)
+  return assert(load(chunk))()
+end
+local relicPending = false
+-- set when a mode tile is chosen: the game then queues its own save-selection screen, which must not
+-- replace the chosen mode with the Continue list (it did after Confirm Relics)
+local modeChosen = false
+-- launch command waiting for the Start Match tile in ZMPublicLobby
+local goCmd
+local launching = false
+local EXEC = "eb81a5136c5503e4"
+local CTRL = 0
+local function exec(cmd)
+  L("exec(" .. tostring(CTRL) .. ") " .. cmd)
+  local ok, e = pcall(function() Engine[H(EXEC)](cmd, CTRL) end)
+  if not ok then L("exec err " .. tostring(e)) end
+end
+
+local MAPS = {
+  { "zm_sat_firefly", "Ashes of the Damned" },
+  { "zm_sat_ruby", "Astra Malorum" },
+  { "zm_sat_mantis", "Paradox Junction" },
+  { "zm_sat_locust", "Totenreich" },
+  { "zm_sat_hornet", "Kowakujo" },
+  { "zm_sat_scarab", "Rex Infernus" },
+}
+local MODES = {
+  { img = "zm_sat_firefly", "Standard", "zm_rb", asset = "sat_zm_rb" },
+  { img = "zm_sat_firefly_farm", "Survival", "zm_rb_survival", asset = "sat_zm_rb_survival", maps = { { "zm_sat_firefly", "Vandorn Farm (Ashes)", poi = "zone_farm", img = "zm_sat_firefly_farm", poidv = "dddf7dca1a52e591" }, { "zm_sat_firefly", "Exit 115 (Ashes)", poi = "zone_exit115", img = "zm_sat_firefly_exit115", poidv = "dddf7dca1a52e591" }, { "zm_sat_firefly", "Zarya Cosmodrome? (Ashes)", poi = "zone_launchpad", img = "zm_sat_firefly_launchpad", poidv = "dddf7dca1a52e591" }, { "zm_sat_firefly", "Ashwood (Ashes)", poi = "ashwood", img = "zm_sat_firefly_ashwood", poidv = "dddf7dca1a52e591" }, { "zm_sat_mantis", "Paradox: Future", poi = "future", poidv = "2adc89ffac1de1a6" }, { "zm_sat_mantis", "Paradox: Past", poi = "past", poidv = "2adc89ffac1de1a6" }, { "zm_sat_locust", "Eidskallen Lighthouse (Totenreich)", poi = "zone_lighthouse", poidv = "fcdbf400811969f0" }, { "zm_sat_hornet", "Tenshu (Kowakujo)", poi = "castle", poidv = "ab460fa6a1b88d4a" } } },
+  { img = "zm_sat_hornet", "Directed", "zm_guided", asset = "sat_zm_guided" },
+  { img = "zm_sat_locust", "Cursed", "zm_rb_r_mod", asset = "zm_rb_r_mod", relics = true },
+  { img = "zm_sat_mantis", "Rogue Run", "zm_rb_echo", asset = "zm_rb_echo", maps = { { "zm_sat_firefly", "Ashes of the Damned" }, { "zm_sat_ruby", "Astra Malorum" }, { "zm_sat_mantis", "Paradox Junction" }, { "zm_sat_hornet", "Kowakujo" } } },
+  { img = "zm_sat_ruby", "Zombies Battle", "zm_rb_battle", asset = "zm_rb_battle" },
+  { img = "zm_sat_ztron4", "Dead Ops Arcade 4", "zm_ztron", asset = "zm_ztron", alts = {"ztron", "zm_ztron4", "ztron4", "doa", "zm_doa", "doa4", "zm_doa4"}, maps = { { "zm_sat_ztron4", "Dead Ops Arcade 4" } } },
+}
+local function ensureLobby() end
+local DV_MAP, DV_GT, DV_SET, DV_GET = "ef237da69bb64ef6", "e65e9a96eb2ff62b", "1e3cb005036e0c0f", "254084d7ca2317bb"
+local function setDvar(hx, v)
+  local ok, e = pcall(function() Dvar[H(DV_SET)](H(hx, 1), v) end)
+  if not ok then L("setDvar err " .. tostring(e)) end
+end
+local function getDvar(hx)
+  local ok, v = pcall(function() return Dvar[H(DV_GET)](H(hx, 1)) end)
+  return ok and tostring(v) or ("err " .. tostring(v))
+end
+-- Log lines go to version.dll through the zmmenu_log dvar (newest first, "seq\ttext"), which it copies into
+-- cod25\poi_reg.log. Nothing is printed to Saturn's console.
+do
+  local queue, seq = {}, 0
+  L = function(s)
+    seq = seq + 1
+    table.insert(queue, 1, seq .. "\t" .. tostring(s):gsub("[\t\n\r]", " "):sub(1, 180))
+    if #queue > 6 then queue[7] = nil end
+    pcall(function() Dvar[H(DV_SET)](H("67730584afc6ee3d", 1), table.concat(queue, "\n")) end)
+  end
+end
+local DV_ASSET = "fe95dec32139474d"
+local ASSET_HASH = {sat_zm_rb = "75505f81616168a7", sat_zm_rb_survival = "052dfe30a2cbf4de", sat_zm_guided = "3e64bb1e257bd3e3", sat_zm_rb_classic = "36184f450b76ac38", zm_rb_r_mod = "20c86e6d6006eba6", zm_ztron = "2221eb5207966ab5"}
+local SAVEDV = { slot = "a29c4a22748b998f", load = "89cdd504cc46b123", gt = "da1eb79d992f0e28" }
+local SAVEMAP = {
+  ["zm_sat_firefly"] = "8edb5112575b1bf7",
+  ["zm_sat_ruby"] = "90e854c3f73136fa",
+  ["zm_sat_mantis"] = "6181b008e01c0962",
+  ["zm_sat_locust"] = "8c6dca1e7cd781bc",
+  ["zm_sat_hornet"] = "751316ee50dbd986",
+  ["zm_sat_scarab"] = "69c1d49dd96ad59c",
+  ["zm_sat_ztron4"] = "c6699114a2aa48cd",
+}
+local SAVENAMES = {
+  ["zm_sat_firefly"] = "Ashes of the Damned",
+  ["zm_sat_ruby"] = "Astra Malorum",
+  ["zm_sat_mantis"] = "Paradox Junction",
+  ["zm_sat_locust"] = "Totenreich",
+  ["zm_sat_hornet"] = "Kowakujo",
+  ["zm_sat_scarab"] = "Rex Infernus",
+  ["zm_sat_ztron4"] = "Dead Ops Arcade 4",
+}
+local SAVEORDER = { "zm_sat_firefly", "zm_sat_ruby", "zm_sat_mantis", "zm_sat_locust", "zm_sat_hornet", "zm_sat_scarab", "zm_sat_ztron4" }
+local QUEST_DVARS = {
+  zm_sat_firefly = "set enable_firefly_ee 1;set enable_firefly_mq 1;set enable_firefly_sq 1;set enable_firefly_sq_c 1;set enable_firefly_sq_v 1;set enable_firefly_rh 1;",
+  zm_sat_ruby = "set enable_ruby_ee 1;set enable_ruby_rh 1;",
+  zm_sat_mantis = "set enable_mantis_ee 1;set enable_mantis_mq 1;set enable_mantis_sq 1;set enable_mantis_rh 1;",
+  zm_sat_locust = "set enable_locust_ee 1;set enable_locust_mq 1;set enable_locust_sq 1;set enable_locust_rh 1;"
+    .. "set scr_locust_gnomes_enabled 1;set scr_locust_robot_head_powerups_enabled 1;set scr_locust_viking_helmets_enabled 1;"
+    .. "set scr_locust_big_mouth_enabled 1;set scr_locust_richtofen_enabled 1;",
+  zm_sat_hornet = "set enable_hornet_ee 1;set enable_hornet_mq 1;set enable_hornet_sq 1;set enable_hornet_rh 1;"
+    .. "set enable_hornet_ee_pew 1;set enable_hornet_ee_neigh 1;set enable_hornet_ee_cafe 1;set enable_hornet_ee_jump 1;"
+    .. "set enable_hornet_ee_nya 1;set enable_hornet_ee_roll 1;set enable_hornet_ee_bat 1;set enable_hornet_ee_rocker 1;",
+  zm_sat_scarab = "set enable_scarab_ee 1;set enable_scarab_sq 1;set enable_scarab_rh 1;set enable_scarab_br 1;",
+}
+local QUEST_COMMON = "set enable_rh 1;set skip_zm_rh_validation 1;set enable_zm_relics 1;"
+local function start(map, gt, asset, alts, entry)
+  local cont = entry and entry.cont
+  modeChosen = false
+  setDvar(DV_MAP, map); setDvar(DV_GT, gt)
+  exec("xstartprivateparty;xstartlobby_patched")
+  setDvar(DV_MAP, map); setDvar(DV_GT, gt)
+  local names = {gt, asset}
+  for _, a in ipairs(alts or {}) do names[#names+1] = a end
+  local got
+  for _, name in ipairs(names) do
+    local ok, e = pcall(function() GameType[H("c0631ab43ba10119")](name) end)
+    local cur = getDvar(DV_GT)
+    L("SetGameType(" .. tostring(name) .. ") ok=" .. tostring(ok) .. " err=" .. tostring(e) .. " gt=" .. cur .. " asset=" .. getDvar(DV_ASSET))
+    if ok and cur ~= "" and cur ~= "nil" then got = name; break end
+  end
+  if not got then
+    L("no valid gametype name for " .. tostring(gt) .. ", aborting launch")
+    pcall(function() GameType[H("c0631ab43ba10119")]("zm_rb") end)
+    return
+  end
+  setDvar(DV_MAP, map)
+  setDvar(SAVEDV.slot, map); setDvar(SAVEDV.gt, got or gt); local gen = (tonumber(getDvar(SAVEDV.load):match(":(%d+)$")) or 0) + 1; setDvar(SAVEDV.load, (cont and "1" or "0") .. ":" .. gen)
+  L("save slot=" .. map .. " gt=" .. tostring(got or gt) .. " load=" .. (cont and "1" or "0"))
+  if entry and entry.poi then
+    setDvar(entry.poidv, entry.poi)
+    L("poi dvar " .. entry.poidv .. " = " .. getDvar(entry.poidv))
+    exec("set playlist_reset_dvars_on_switch 0")
+    exec("set scr_" .. map .. "_survival_poi " .. entry.poi)
+  end
+  L("before go map=" .. getDvar(DV_MAP) .. " gt=" .. getDvar(DV_GT) .. " asset=" .. getDvar(DV_ASSET))
+  -- Go to the lobby like a stock map pick; the match starts from the Start Match tile added there. ZMPublicLobby
+  -- itself only starts matches through online matchmaking, so the launch stays Saturn's xpartygo. Opening it switches
+  -- the lobby to public (in-game "Leave Match", no end-of-match report), so the privacy dvars xblive_privatematch and
+  -- systemlink are put back to their values from before the lobby opened.
+  local priv = ""
+  for name, hx in pairs({ xblive_privatematch = "485ef1ed1d39d3a3", systemlink = "a3ddb961100b5f47" }) do
+    local v = getDvar(hx)
+    if v == "true" or v == "1" then v = "1" elseif v == "false" or v == "0" then v = "0" else v = nil end
+    if v then priv = priv .. "set " .. name .. " " .. v .. ";" end
+  end
+  -- the map scripts gate their quests and Easter eggs on these dvars (getdvarint, default 0); each name is read by
+  -- that map's scripts (or the shared zm ones for _rh / _br). Ruby and scarab have no _mq dvar.
+  local ee = QUEST_DVARS[map]
+  if ee then
+    ee = ee .. QUEST_COMMON
+    exec(ee)
+    priv = ee .. priv
+  end
+  if entry and entry.poi then
+    goCmd = priv .. "xpartygo;set scr_" .. map .. "_survival_poi " .. entry.poi
+  else
+    goCmd = priv .. "xpartygo"
+  end
+  L("go command " .. goCmd)
+  exec("luiOpenMenu ZMPublicLobby")
+end
+local GBL = "bd85f85cf196c234"
+local function popup(controller, data)
+  data.controllerIndex = controller
+  local ok, e = pcall(function() LUI.FlowManager.RequestPopupMenu(nil, H(GBL), true, controller, false, data) end)
+  if not ok then L("popup err " .. tostring(e)) end
+end
+local selectedMode = nil
+local function mapsData(controller)
+  CTRL = controller or 0
+  local mode = selectedMode or MODES[1]
+  local buttons = {}
+  if mode.relics then
+    buttons[#buttons+1] = { label = "Choose Relics", action = function() relicPending = true; exec("luiOpenMenu RelicSelectMenu") end }
+  end
+  for _, m in ipairs(mode.maps or MAPS) do
+    buttons[#buttons+1] = { label = m[2], img = m.img or m[1], action = function() start(m[1], m.savedgt or mode[2], m.savedgt and nil or mode.asset, m.savedgt and nil or mode.alts, m) end }
+  end
+  return { controllerIndex = controller, title = mode[1], buttons = buttons }
+end
+local function savedList()
+  local saved = {}
+  for _, mp in ipairs(SAVEORDER) do
+    local g = getDvar(SAVEMAP[mp])
+    if g and g ~= "" and g ~= "nil" then saved[#saved+1] = { mp, (SAVENAMES[mp] or mp) .. " (" .. g .. ")", cont = true, savedgt = g } end
+  end
+  return saved
+end
+local function openSaves()
+  local saved = savedList()
+  L("open saves: " .. #saved)
+  if #saved == 0 then return false end
+  selectedMode = { "Continue Saved Game", "zm_rb", img = saved[1][1], maps = saved }
+  exec("luiOpenMenu ZMModeMaps")
+  return true
+end
+local function modesData(controller)
+  CTRL = controller or 0
+  ensureLobby()
+  local buttons = {}
+  local saved = savedList()
+  for _, mp in ipairs({}) do
+    local g = getDvar(SAVEMAP[mp])
+    if g and g ~= "" and g ~= "nil" then saved[#saved+1] = { mp, (SAVENAMES[mp] or mp) .. " (" .. g .. ")", cont = true, savedgt = g } end
+  end
+  if #saved > 0 then
+    local cm = { "Continue Saved Game", "zm_rb", img = saved[1][1], maps = saved }
+    buttons[#buttons+1] = { label = cm[1], img = cm.img, action = function() selectedMode = cm; exec("luiOpenMenu ZMModeMaps") end }
+  end
+  for _, mode in ipairs(MODES) do
+    buttons[#buttons+1] = { label = mode[1], img = mode.img, action = function()
+      selectedMode = mode
+      modeChosen = true
+      if mode.relicsFirst then relicPending = true; exec("luiOpenMenu RelicSelectMenu") else exec("luiOpenMenu ZMModeMaps") end
+    end }
+  end
+  return { controllerIndex = controller, title = "Zombies", buttons = buttons }
+end
+
+-- Choosing an operator saves it twice (OPERATOR module, file 5d4da7af2f61fcac proto 216): to the loadout stats, which
+-- version.dll keeps across sessions, and to the online profile, which offline starts empty every boot. The lobby
+-- character reads only the profile: 0x9ccf9a0 reads profile type 2 (measured) customizationSets[n].operatorRef/
+-- skinRef/execution and selectedOperatorIndex*. Online, a fresh profile is filled from the stats by the migration
+-- that runs when the profile service sends its event (file 5250cdf067d36188 proto 21); type 2 is proto 14. Offline
+-- that event never comes, so do proto 14's operator copy here, with the same calls and the same skip values.
+local operatorSynced, operatorSyncErr = false, false
+local function syncOperatorProfile(c)
+  if operatorSynced then return end
+  local ok, e = pcall(function()
+    local OD, UP, OP = rawget(_G, "OperatorData"), rawget(_G, "UserProfiles"), rawget(_G, "OPERATOR")
+    if type(OD) ~= "table" or type(UP) ~= "table" or type(OP) ~= "table" or not (CoD and CoD.StatsGroup) then return end
+    local prof = UP[H("f4562b9dd21873d8")](c, 2)
+    local ctx = prof and prof.context
+    if not ctx then return end
+    local isValid = H("296e1ad6c0c05ba1")
+    local ods = { [0] = OD.new(c, nil, nil, CoD.StatsGroup.RankedLoadouts), [1] = OD.new(c, nil, nil, CoD.StatsGroup.PrivateLoadouts) }
+    for s = 0, 1 do if not (ods[s] and ods[s][isValid](ods[s])) then return end end
+    local none = HREF(3)
+    local function copy(dst, v, skip)
+      if dst == nil or v == nil or v == skip or v == dst:get() then return end
+      dst:set(v)
+    end
+    copy(ctx.selectedOperatorIndexPublic, ods[0][H("4d632dddc8fd466a")](ods[0]), -1)
+    copy(ctx.selectedOperatorIndexPrivate, ods[1][H("4d632dddc8fd466a")](ods[1]), -1)
+    for i = 0, 1 do
+      for s = 0, 1 do
+        local od, set = ods[s], ctx.customizationSets[s]
+        local op = od[H("393afe43e4ba46d7")](od, i)
+        copy(set.operatorRef[i], op, none)
+        local skin = od[H("3fdddcd9963f2abe")](od, i, op)
+        if skin == none then skin = OP[H("98ea1faf122a218e")](op) end
+        copy(set.skinRef[i], skin, none)
+        copy(set.execution[i], od[H("9d3e682a67fe4c9f")](od, i, op), 0)
+      end
+    end
+    operatorSynced = true
+    L("operator profile synced from loadout stats")
+  end)
+  -- on the first navs the operator list (OperatorData proto 101) is not loaded yet; try again on the next nav
+  if not ok and not operatorSyncErr then operatorSyncErr = true; L("operator sync not ready: " .. tostring(e)) end
+end
+
+local selectPending = false
+local lobbyStarted = false
+local navWrapped = false
+local function wrapNav()
+  if navWrapped then return end
+  local MN = rawget(_G, "MenuNavigator")
+  if type(MN) ~= "table" or type(MN.QueueURIXHash) ~= "function" then return end
+  navWrapped = true
+  local orig = MN.QueueURIXHash
+  MN.QueueURIXHash = function(uri, ctrl, ...)
+    local parts = {}
+    if type(uri) == "table" then for _, v in ipairs(uri) do parts[#parts+1] = tostring(v) end else parts[1] = tostring(uri) end
+    local desc = table.concat(parts, " ")
+    syncOperatorProfile(CTRL)
+    -- the map pick's luiOpenMenu ZMPublicLobby navigates through ZMMainMenu/ZMMatchSelection; let it reach the lobby
+    if desc:find("5581b8d8a3324627", 1, true) then return orig(uri, ctrl, ...) end
+    -- Offline the frontend never creates the private party, so the party list stays empty (0/32). Create it on the
+    -- way to ZMMainMenu; the searching game lobby (xstartlobby_patched) is only created when a map is picked.
+    if not lobbyStarted and desc:find("89e9918304f5ed42", 1, true) then
+      local okf, fe = pcall(function() return Engine[H("112586a3f4fb490e")]() end)
+      if okf and fe then lobbyStarted = true; exec("xstartprivateparty") end
+    end
+    if desc:find("28569b8ec3df6286", 1, true) then selectPending = true end
+    if desc:find("6f25f1422590a999", 1, true) then selectPending = true end
+    if relicPending then
+      relicPending = false
+      L("relic nav -> ZMModeMaps")
+      exec("luiOpenMenu ZMModeMaps")
+      return
+    end
+    if desc:find("9085615e5535752", 1, true) then
+      -- the match load also passes the save selection; it must not reopen the saves list
+      if goCmd or launching then
+        L("save selection nav swallowed (in lobby)")
+        return
+      end
+      if modeChosen then
+        modeChosen = false
+        L("save selection nav swallowed (mode already chosen)")
+        return
+      end
+      if openSaves() then return end
+    end
+    if selectPending and not USE_REAL then
+      selectPending = false
+      L("Select Match -> ZMModes")
+      exec("luiOpenMenu ZMModes")
+      return
+    end
+    return orig(uri, ctrl, ...)
+  end
+  local LK = H("648aaac93d066f47")
+  local origLeave = MN[LK]
+  if type(origLeave) == "function" then
+    MN[LK] = function(...)
+      local r = origLeave(...)
+      if relicPending then
+        relicPending = false
+        L("relics confirmed -> ZMModeMaps")
+        exec("luiOpenMenu ZMModeMaps")
+      end
+      return r
+    end
+  end
+  L("MenuNavigator.QueueURIXHash wrapped")
+end
+
+
+local zmSaveCmd
+local function forceSaveAndQuit()
+  pcall(function()
+    local SL = rawget(_G, "SAVELOAD")
+    local EG = rawget(_G, "END_GAME")
+    if type(SL) ~= "table" or type(EG) ~= "table" then return end
+    local key = H("13a25fc31db8a642")
+    -- Save & Quit availability is an AggregateDataSource built by SAVELOAD[#71050d376465e61d] from
+    -- health/downed, ui_was_savegame_loaded_this_round and ui_is_exfil_active (file_b41db919bb8d4f7 proto 5).
+    -- The engine recomputes it, so replace the compute function and rebuild the lazy value.
+    local always = function() return true end
+    SL[H("71050d376465e61d")] = function() return always end
+    pcall(function()
+      local parent = _DataSources[H("08f73707b5922e00")][H("95ee2f82995715a1")][H("d6094a4e04d339f7")]
+      if _G.__zmLockParent == parent then return end
+      local mt = getmetatable(parent)
+      if not (mt and mt._initTable) then return end
+      Lazy.Table.OverrideValue(parent, H("e708541630a80c28"), function()
+        return LUI.AggregateDataSource.new(_DataSources[H("2da4734042348c9b")],
+          { parent[H("875dfb635ac2a96b")], parent[H("eb1cde058e11dbea")], parent[H("1a358417a0c26ea9")] },
+          { H("08f73707b5922e00"), H("95ee2f82995715a1"), H("d6094a4e04d339f7"), H("e708541630a80c28") }, always, false)
+      end)
+      _G.__zmLockParent = parent
+      L("save lock aggregate overridden")
+    end)
+    if zmSaveCmd and SL[key] == zmSaveCmd then return end
+    zmSaveCmd = LUI.Command.new(function(a, b)
+      L("Save & Quit pressed")
+      local ok1, e1 = pcall(function() Engine[H("76055c55456f05df")]("save_and_end_game", 77) end)
+      local ok2, e2 = pcall(function() Dvar[H("f2414681ecab880f")](H("be9a1a5090f1172b", 1), 1) end)
+      L("save_and_end_game sent ok=" .. tostring(ok1) .. " " .. tostring(e1) .. " dvar ok=" .. tostring(ok2) .. " " .. tostring(e2))
+      -- native confirm (END_GAME popup) closes all menus so the game unpauses and the server handles the notify
+      LUI.FlowManager.RequestCloseAllMenus()
+    end, function() return true end)
+    SL[key] = zmSaveCmd
+    SL[H("5e9317881b24d095")] = function() return true end
+    L("SaveAndQuit forced available")
+  end)
+end
+forceSaveAndQuit()
+USE_REAL = false
+pcall(function()
+  local k
+  for kk in pairs(Lobby) do if tostring(kk):find("0be6e03a0292da533", 1, true) then k = kk end end
+  if k then
+    local origSet = Lobby[k]
+    Lobby[k] = function(field, val, ...)
+      local PD = Lobby.PartyUIData
+      if PD and field == PD.PLAYLIST_ID then selectPending = true; wrapNav() end
+      return origSet(field, val, ...)
+    end
+    L("Lobby playlist setter hooked")
+  end
+end)
+
+local ZMH = "a9693ae853fd0ee0"
+local ZMMAPS = "755a0b129cf11f10"
+local registered = {}
+local origRequire = requirexhash
+local function buildWith(hex, dataFn)
+  return function(menu, data)
+    local c = (data and data.controllerIndex) or 0
+    pcall(origRequire, H(GBL))
+    local m = LUI.UIMenu.new(data)
+    m.id = H(hex)
+    local d = dataFn(c)
+    local el = MenuBuilder.BuildRegisteredType(H(GBL), d)
+    local ok1, e1 = pcall(function() el:SetAnchorsAndPosition(0, 1, 0, 1, 96, 520, 170, 1000) end)
+    if not ok1 then L("list pos err " .. tostring(e1)) end
+    m:addElement(el)
+    return m
+  end
+end
+
+local DESC = {
+  ["Standard"] = "Classic round-based Zombies. Survive escalating rounds, open up the map and chase the main quest.",
+  ["Survival"] = "Hold out in a compact arena carved from a larger map. No quests, just you and your squad surviving for as long as you can.",
+  ["Directed"] = "A guided main-quest experience. Objectives are laid out step by step so you can focus on the story.",
+  ["Cursed"] = "Round-based Zombies with Relics. Equip curses for a tougher run and bigger rewards. Equip the golden Mister Peeks relic for Mister Peeks Mayhem.",
+  ["Mister Peeks Mayhem"] = "Opens the Relic screen first: SELECT THE GOLDEN MISTER PEEKS RELIC, then Confirm to pick your map. Without it you die on spawn.",
+  ["Rogue Run"] = "A roguelike run through the map with randomized upgrades between objectives.",
+  ["Zombies Battle"] = "A competitive Zombies mode.",
+  ["Dead Ops Arcade 4"] = "The top-down twin-stick arcade shooter returns.",
+  ["Continue Saved Game"] = "Resume a match you saved with Save & Quit. Saves are stored locally, one per map.",
+  ["Choose Relics"] = "Pick the Relics for this run before choosing a map.",
+  ["Ashes of the Damned"] = "A sprawling, ash-choked stretch of the Dark Aether, connected by roads. Travel between areas in the Wonder Vehicle.",
+  ["Astra Malorum"] = "The Thurston Planetarium, pulled into the Dark Aether and lodged inside a skull-shaped asteroid among the rings of Saturn.",
+  ["Kowakujo"] = "A feudal Japanese castle town in the shadow of an erupting volcano.",
+  ["Rex Infernus"] = "A molten underworld fortress of fire and stone.",
+  ["Paradox Junction"] = "A crossroads where past and future collide.",
+  ["Totenreich"] = "A frozen Norwegian fishing village watched over by a lighthouse.",
+  ["Dead Ops Arcade 4"] = "The top-down twin-stick arcade shooter returns.",
+}
+local function descFor(label)
+  if DESC[label] then return DESC[label] end
+  if label:find("%(Ashes%)") then return "Survival location on Ashes of the Damned." end
+  if label:find("Tenshu") then return "Survival location in Kowakujo's castle." end
+  if label:find("Eidskallen") then return "Survival location around Totenreich's lighthouse." end
+  if label:find("Paradox") then return "Survival location in Paradox Junction." end
+  return ""
+end
+local function buildStyled(hex, dataFn)
+  local plain = buildWith(hex, dataFn)
+  return function(menu, data)
+    local c = (data and data.controllerIndex) or 0
+    local d = dataFn(c)
+    pcall(origRequire, H("6f25f1422590a999")); pcall(origRequire, H("3246871af1e086b7"))
+    local ok, m = pcall(MenuBuilder.BuildRegisteredType, H("6f25f1422590a999"), { controllerIndex = c })
+    if not ok or not m then L("styled base err " .. tostring(m)); return plain(menu, data) end
+    m.id = H(hex)
+    pcall(function() local g = m[H("31ac5f176c33564f")]; if g then g:SetAlpha(0); g:SetVisible(false) end end)
+    -- ZMMatchSelection's TabManager sends this menu gain_focus on every switch to gamepad input, even while a
+    -- popup covers it. FocusManager then records each focus the menu's restoreState replays into the very
+    -- _savedState list restoreState is iterating, so it never ends and LUI runs out of memory. Tabs are unused here.
+    pcall(function() local k = H("e7207fad9cee4361"); local t = m[k]; if t then t:closeTree(); m[k] = nil end end)
+    local EBU = ElementAndButtonUtils
+    local link, dirs
+    pcall(function() link = EBU[H("042b31d442266478c")]; dirs = EBU[H("075992a095c731b0c")] end)
+    local prev
+    for i, b in ipairs(d.buttons) do
+      local okb, eb = pcall(function()
+        local btn
+        local okL = pcall(function()
+          pcall(origRequire, H("160b3fb9e4ab2e09"))
+          local dc = _DataSources[H("f71428806887f67d")][H("1ccae3b6ef72f533")][H("05d757d4f38c9d14b")]
+          btn = MenuBuilder.BuildRegisteredType(H("160b3fb9e4ab2e09"), { controllerIndex = c, dataContext = dc })
+        end)
+        local isLPSB = okL and btn ~= nil
+        if not isLPSB then btn = MenuBuilder.BuildRegisteredType(H("3246871af1e086b7"), { controllerIndex = c }) end
+        local y = 192 + (i - 1) * 72
+        btn:SetAnchorsAndPosition(0, 1, 0, 1, 87, 511, y, y + 64)
+        local lib = isLPSB and btn[H("e005326e765debe5")] or nil
+        local function setLabel(t)
+          local done = false
+          for _, holder in ipairs({ btn, lib }) do
+            if holder then
+              for _, key in ipairs({ "69f6cc5b1a5cbb83", "39f7fcec8fcb623d" }) do
+                local el = holder[H(key)]
+                if el then pcall(function() el:setText(t); el.setText = function() end; done = true end) end
+              end
+            end
+          end
+          if not done then L("no label element on tile") end
+        end
+        setLabel(b.label)
+        if b.img then
+          local oki, ei = pcall(function()
+            local prevMap = getDvar(DV_MAP)
+            local mapFor = b.img:match("^(zm_sat_%a+%d*)") or b.img
+            setDvar(DV_MAP, b.img)
+            local img = PRIVATE_MATCH[H("540686b6aa3667cc")](b.img)
+            if type(img) == "function" then
+              local ok1, r1 = pcall(img, b.img)
+              if ok1 and r1 ~= nil and type(r1) ~= "function" then img = r1 else local ok2, r2 = pcall(img); if ok2 and r2 ~= nil then img = r2 end end
+              if type(img) == "function" then local ok3, r3 = pcall(img, nil, b.img); if ok3 and r3 ~= nil then img = r3 end end
+            end
+            if type(img) == "table" and img.GetValue then img = img:GetValue(c) end
+            if prevMap and prevMap ~= "nil" then setDvar(DV_MAP, prevMap) end
+            local mat = RegisterMaterial(img)
+            if lib then
+              pcall(function() local e = lib[H("2ab612888528489a")]; e:setImage(mat); e.setImage = function() end end)
+              pcall(function() local e = lib[H("0903fb68fc0fde7e2")]; e:setImage(mat); e.setImage = function() end end)
+            else
+              btn[H("08eb42961d7f71157")]:setImage(mat)
+            end
+          end)
+          if not oki then L("img err " .. tostring(b.img) .. ": " .. tostring(ei)) end
+        end
+        local lastFire = -1
+        local function fire(tag)
+          local clk = (type(os) == "table" and os.clock) and os.clock() or nil
+          if clk then if clk - lastFire < 0.4 then return end; lastFire = clk end
+          L("tile press via " .. tag .. " -> " .. b.label)
+          b.action()
+        end
+        for _, ev in ipairs({ "e7eefe998522ec88" }) do
+          for _, tgt in ipairs({ btn, isLPSB and btn[H("e005326e765debe5")] or nil }) do
+            if tgt then pcall(function() tgt:addEventHandler(H(ev), function() fire(ev) end) end) end
+          end
+        end
+        btn:addEventHandler(H("b0a3c7cac3e03af5"), function()
+          pcall(function()
+            local ip = m[H("aa46274a3a5996e5")]
+            pcall(function() ip[H("3a506cb501761960")][H("c4bcadba8e631b86")]:setText(string.upper(b.label)) end)
+            pcall(function() ip[H("4caca94f968abe27")]:setText(descFor(b.label)) end)
+          end)
+        end)
+        m:addElement(btn)
+        if prev and link and dirs then
+          pcall(link, prev, btn, dirs[H("dc04126761bb7455")])
+          pcall(link, btn, prev, dirs[H("08c43a07b566d980")])
+        end
+        prev = btn
+      end)
+      if not okb then L("styled btn err " .. tostring(eb)) end
+    end
+    L("styled menu built with " .. #d.buttons .. " buttons")
+    return m
+  end
+end
+local function register(hex, dataFn)
+  if registered[hex] then return true end
+  local ok, err = pcall(function() MenuBuilder.registerType(H(hex), buildStyled(hex, dataFn)) end)
+  L("register " .. hex .. " ok=" .. tostring(ok) .. " err=" .. tostring(err))
+  registered[hex] = ok
+  return ok
+end
+-- GobbleGum's Init (file 1d2e77623554fac2 proto 23) only checks that the loadout and PlayerData(c, stats group) exist
+-- when CONDITIONS[#6a03783c444a9be3] holds (frontend with Engine[#770187fe84ae61fd]() > 1); otherwise it reads
+-- PlayerData unchecked (proto 64, line 982). Offline, PlayerData(c, RankedLoadouts) is nil for the first frontend
+-- loads after a match (measured), so building ZMMainMenu errors and LUI reloads in a loop. Apply the same check always.
+local gobbleWrapped = setmetatable({}, { __mode = "k" })
+local function guardGobbleInit()
+  pcall(function()
+    local G = rawget(_G, "GOBBLEGUM"); if type(G) ~= "table" or gobbleWrapped[G] then return end
+    local k = H("f5d2afc57ab57213"); local init = G[k]; if type(init) ~= "function" then return end
+    gobbleWrapped[G] = true
+    G[k] = function(c, ...)
+      if not G[H("a988866c889eaad")](c) then
+        local loadout = LOADOUT[H("6c551cb02f0d21dd")](c)
+        local data = PlayerData[H("08b73907b55c4d71")](c, LOADOUT[H("1f3d4120102d8bb3")]())
+        if not data or not loadout then return false end
+      end
+      return init(c, ...)
+    end
+  end)
+end
+
+-- Text entry (ACTIONS[#b4e5d29c9bbb4947], file 12ddbe483228e81a proto 226) opens the on-screen keyboard with
+-- OSK[#8c1c15c14b75864c](controller, title, default, maxLength, verifyString, filterProfanity, allowEmpty, callback,
+-- keyboardType, allowNonAscii). verifyString is "data.verifyString or true", so it is always set, and the keyboard
+-- checks the text with the online profanity-filter service. Offline that fails, so every GobbleGum pack name was
+-- rejected as prohibited.
+local oskWrapped = setmetatable({}, { __mode = "k" })
+local function offlineTextEntry()
+  local ok, e = pcall(function()
+    local O = rawget(_G, "OSK"); if type(O) ~= "table" or oskWrapped[O] then return end
+    local k = H("8c1c15c14b75864c"); local f = O[k]; if type(f) ~= "function" then return end
+    oskWrapped[O] = true
+    O[k] = function(c, title, default, maxLen, verify, profanity, ...)
+      return f(c, title, default, maxLen, false, false, ...)
+    end
+    L("osk verify off")
+  end)
+  if not ok then L("osk wrap err " .. tostring(e)) end
+end
+
+-- The third (bonus minor) augment slot: equipping a minor augment while the minor slot is taken only fills the bonus
+-- slot when ZMAUGMENT[#d847872560dcd8e4][perk].isResearchComplete (file 21d788a9821adfa proto 52). Research is
+-- computed by ZMAUGMENT[#16539fa974381dd4](c, data, perk) (proto 63) from challenge progress, which offline stays 0%,
+-- and that function already marks research complete when CONDITIONS[#e2f9f94df6f92292] and dvar 1d428ffe65b5694d6
+-- hold. Mark it complete the same way after it runs. The in-game augment HUD also checks the game mode flag
+-- ZMAUGMENT[#a9347275f6f8fcea] (proto 8), which only online playlist content sets.
+local augmentWrapped = setmetatable({}, { __mode = "k" })
+local function bonusAugmentSlot()
+  local ok, e = pcall(function()
+    local Z = rawget(_G, "ZMAUGMENT"); if type(Z) ~= "table" or augmentWrapped[Z] then return end
+    local kr = H("16539fa974381dd4"); local research = Z[kr]
+    if type(research) ~= "function" then return end
+    augmentWrapped[Z] = true
+    Z[kr] = function(c, data, perk, ...)
+      local r = research(c, data, perk, ...)
+      pcall(function()
+        local key = Z[H("a1a352e6a40ee2f0")][perk]
+        local entry = key ~= nil and Z[H("d847872560dcd8e4")][key]
+        if entry then entry.isResearchComplete = true end
+      end)
+      return r
+    end
+    pcall(function()
+      for _, entry in pairs(Z[H("d847872560dcd8e4")]) do
+        if type(entry) == "table" then entry.isResearchComplete = true end
+      end
+    end)
+    local kf = H("a9347275f6f8fcea")
+    if type(Z[kf]) == "function" then Z[kf] = function() return true end end
+    L("augment research marked complete")
+  end)
+  if not ok then L("augment wrap err " .. tostring(e)) end
+end
+
+local function addStartTile(m, c)
+  local btn, lib
+  local okL = pcall(function()
+    pcall(origRequire, H("160b3fb9e4ab2e09"))
+    local dc = _DataSources[H("f71428806887f67d")][H("1ccae3b6ef72f533")][H("05d757d4f38c9d14b")]
+    btn = MenuBuilder.BuildRegisteredType(H("160b3fb9e4ab2e09"), { controllerIndex = c, dataContext = dc })
+  end)
+  if okL and btn then
+    lib = btn[H("e005326e765debe5")]
+  else
+    pcall(origRequire, H("3246871af1e086b7"))
+    btn = MenuBuilder.BuildRegisteredType(H("3246871af1e086b7"), { controllerIndex = c })
+  end
+  -- the lobby's match card (LobbyStatusButton, file 1fc050e02ed56ce9: x 88-512, y -302..-98 from the bottom; its
+  -- frame draws about -442..-80) goes up 80 and the tile sits right under it, above the voice row (about -53)
+  local card = m[H("a6b6075385cd1271")]
+  if card then card:SetAnchorsAndPosition(0, 1, 1, 0, 88, 512, -382, -178) end
+  btn:SetAnchorsAndPosition(0, 1, 1, 0, 88, 512, -152, -88)
+  for _, holder in ipairs({ btn, lib }) do
+    for _, key in ipairs({ "69f6cc5b1a5cbb83", "39f7fcec8fcb623d" }) do
+      local el = holder and holder[H(key)]
+      if el then pcall(function() el:setText("Start Match"); el.setText = function() end end) end
+    end
+  end
+  local function go(tag)
+    if not goCmd then return end
+    local cmd = goCmd; goCmd = nil; launching = true
+    L("start match via " .. tag)
+    exec(cmd)
+  end
+  for _, tgt in ipairs({ btn, lib }) do
+    if tgt then pcall(function() tgt:addEventHandler(H("e7eefe998522ec88"), function() go("e7eefe998522ec88") end) end) end
+  end
+  m:addElement(btn)
+  L("start tile added")
+end
+
+-- The Level & Rewards bar takes its xp from PROGRESSION[#5fef2db65e53362e](c) (file 7262aa0ea50e214f proto 55): the
+-- Progression xp model when PROGRESSION[#25e1f2ae97caf42a]() is set, otherwise the online progression record
+-- (PROGRESSION[#06effd6cd80dad65](c).progress.xp), which offline is empty, so the bar stayed at 0. version.dll keeps
+-- the xp model at the local level's xp; read it there.
+local progressionWrapped = setmetatable({}, { __mode = "k" })
+local function localProgressionXP()
+  local ok, e = pcall(function()
+    local P = rawget(_G, "PROGRESSION"); if type(P) ~= "table" or progressionWrapped[P] then return end
+    local k = H("5fef2db65e53362e"); if type(P[k]) ~= "function" then return end
+    progressionWrapped[P] = true
+    P[k] = function(c)
+      local ds = rawget(_G, "_DataSources")[H("dffc2cf2d66f1248")][H("c7091fb2a7344c70")][H("08f14807b58ddf35")]
+      return ds:GetValue(c) or 0
+    end
+    L("level xp read from the local progression")
+  end)
+  if not ok then L("progression wrap err " .. tostring(e)) end
+end
+
+-- The in-match level-up splash (RankUpSplash, file 47e7566df82decf4) is raised by event #25564e1b4a11d758
+-- {controller, kind, id, progress = {rank, prestige}} from the online progression service: the widget hands it to
+-- PROGRESSION[#094e188b63da2bfa], which shows the rank splash when kind/id are the rank ones
+-- (Challenge[#db2cb8b8af90d9ce](#2b5b9f37d66c7e1a), PROGRESSION[#4532b25cb07b9597]()). Offline nothing sends it;
+-- send it when the local rank (the Progression rank model version.dll keeps) goes up.
+local rankWatched = false
+local function watchRankUps()
+  if rankWatched then return end
+  local ok, e = pcall(function()
+    local DS, P, CH = rawget(_G, "_DataSources"), rawget(_G, "PROGRESSION"), rawget(_G, "Challenge")
+    if type(DS) ~= "table" or type(P) ~= "table" or type(CH) ~= "table" or not LUI.GetRoot then return end
+    local prog = DS[H("dffc2cf2d66f1248")]; prog = prog and prog[H("c7091fb2a7344c70")]
+    local rankDS, prestigeDS = prog and prog[H("6db3201fd1eb3847")], prog and prog[H("847d5beda159d298")]
+    local root = LUI.GetRoot()
+    if not (rankDS and root) then return end
+    rankWatched = true
+    local last
+    rankDS:AddSubscriber(root, CTRL, function(rank)
+      rank = tonumber(rank)
+      if not rank then return end
+      if last and rank > last then
+        pcall(function()
+          local prestige = prestigeDS and tonumber(prestigeDS:GetValue(CTRL)) or 0
+          LUI.UIRoot.ProcessEvent(root, { name = H("25564e1b4a11d758"), controller = CTRL,
+            kind = CH[H("db2cb8b8af90d9ce")](H("2b5b9f37d66c7e1a")), id = P[H("4532b25cb07b9597")](),
+            progress = { rank = rank, prestige = prestige } })
+        end)
+        L("level up splash for rank " .. rank)
+      end
+      last = rank
+    end)
+  end)
+  if not ok then L("rank watch err " .. tostring(e)) end
+end
+
+-- The combat record screens load the record with CombatRecordStats[#3fdb272a1dd67630](menu, c, mode, scope, ...)
+-- (file 47b65e109d84f11e proto 6), which goes to the online fetch unless CONDITIONS[#f86b85fa6ea4c572]() is false and
+-- the status Stats[#64371ef0d96f5762](c, mode, scope, a6, a7) is 3 (ready). version.dll serves the Zombies record
+-- locally and reports it ready; use it before any online fetch.
+-- The UI's current UTC time CoD[#793b964b6e5d8841]() (file 4034dfaf991645ad proto 76) is 0 unless the server time
+-- request succeeded (Engine#b407f860723a53d6), which offline it never does, so the combat record showed the last match
+-- as -29874551 minutes ago. Fall back to Engine.GetSystemTime() (native 0x8e21970: the Windows clock as Unix seconds).
+local timeWrapped = setmetatable({}, { __mode = "k" })
+local function localUtcTime()
+  pcall(function()
+    local C = rawget(_G, "CoD"); if type(C) ~= "table" or timeWrapped[C] then return end
+    local k = H("793b964b6e5d8841"); local orig = C[k]; if type(orig) ~= "function" then return end
+    timeWrapped[C] = true
+    C[k] = function(...)
+      local t = orig(...)
+      if not t or t == 0 then t = math.floor(Engine[H("6463e9b7ec03726f")]() * 1000) end
+      return t
+    end
+    L("utc time falls back to the system clock")
+  end)
+end
+
+-- Local challenges (version.dll challenges.c). Online, challenge progress comes from the achievement engine's record
+-- cache through the OnlineChallenges natives (GetChallengeProgress #31eee6570ef4bb8b, default value #c077167a1140d536,
+-- status #7f76b36d35a1a81d, batch #51c3622c9015185a, by kind #45aff5ca0a9ffc57); offline the cache stays empty. The DLL
+-- tracks the Zombies camo / calling card / reticle / mastery challenges itself and publishes them in the dvar
+-- zm_ch_s0..63 (zm_ch_ver "<serial>:<chunks>"; the dvar read stops at 2047 characters, so the DLL splits the text
+-- into whole-line chunks): "c<id> <kind> <progress> <status> <target>", "l<loot id>" for rewards not earned
+-- yet and "g<loot id> <count>" for GobbleGum counts. Challenge records are served for the tracked ids (status 1 in
+-- progress, 3 finished, 4 inactive; never 0, which the Challenge module treats as complete); every other id goes to
+-- the original native. Ownership: the LOOT funnel #33568d3533d63f69 / owned count #50a99e04e868c330 report unearned
+-- rewards as not owned, and Loot.isOwned (#0b7d304f1f31158e, the GobbleGum count source) returns the local counts.
+local CH = { rec = {}, locked = {}, gums = {} }
+local DV_CH_VER = "e621c4c8cb4b6a1d"
+local DV_CH_PARTS = {
+  "1a2f59e42a21e7f3", "1a2f58e42a21e5c0", "1a2f5be42a21ec59", "1a2f5ae42a21ea26",
+  "1a2f5de42a21f0bf", "1a2f5ce42a21ee8c", "1a2f5fe42a21f525", "1a2f5ee42a21f2f2",
+  "1a2f61e42a21f98b", "1a2f60e42a21f758", "b8066dc8a88caed0", "b8066ec8a88cb103",
+  "b8066fc8a88cb336", "b80670c8a88cb569", "b80671c8a88cb79c", "b80672c8a88cb9cf",
+  "b80673c8a88cbc02", "b80674c8a88cbe35", "b80675c8a88cc068", "b80676c8a88cc29b",
+  "b8137fc8a89aeaeb", "b8137ec8a89ae8b8", "b81381c8a89aef51", "b81380c8a89aed1e",
+  "b81383c8a89af3b7", "b81382c8a89af184", "b81385c8a89af81d", "b81384c8a89af5ea",
+  "b81377c8a89ad953", "b81376c8a89ad720", "b80ef9c8a895ce62", "b80efac8a895d095",
+  "b80ef7c8a895c9fc", "b80ef8c8a895cc2f", "b80ef5c8a895c596", "b80ef6c8a895c7c9",
+  "b80ef3c8a895c130", "b80ef4c8a895c363", "b80f01c8a895dffa", "b80f02c8a895e22d",
+  "b81c0bc8a8a40a7d", "b81c0ac8a8a4084a", "b81c09c8a8a40617", "b81c08c8a8a403e4",
+  "b81c07c8a8a401b1", "b81c06c8a8a3ff7e", "b81c05c8a8a3fd4b", "b81c04c8a8a3fb18",
+  "b81c03c8a8a3f8e5", "b81c02c8a8a3f6b2", "b81805c8a8a00774", "b81806c8a8a009a7",
+  "b81807c8a8a00bda", "b81808c8a8a00e0d", "b81801c8a89ffea8", "b81802c8a8a000db",
+  "b81803c8a8a0030e", "b81804c8a8a00541", "b817fdc8a89ff5dc", "b817fec8a89ff80f",
+  "b824f7c8a8adfd2f", "b824f6c8a8adfafc", "b824f9c8a8ae0195", "b824f8c8a8adff62"
+}
+local function chVer()
+  local ok, ver = pcall(function() return tostring(Dvar[H(DV_GET)](H(DV_CH_VER, 1))) end)
+  return ok and ver or nil
+end
+-- the serial is read on every call (one dvar read); the state is read again only when it changed
+local function chSync()
+  local ver = chVer()
+  if not ver or ver == CH.ver then return end
+  local n = tonumber(ver:match("^%d+:(%d+)$"))
+  if not n or n > #DV_CH_PARTS then return end
+  local parts = {}
+  for i = 1, n do
+    local ok, part = pcall(function() return tostring(Dvar[H(DV_GET)](H(DV_CH_PARTS[i], 1))) end)
+    if not ok then return end
+    parts[i] = part
+  end
+  if chVer() ~= ver then return end -- the DLL published again while the parts were read: take the next one
+  local s = table.concat(parts)
+  local rec, locked, gums = {}, {}, {}
+  for line in s:gmatch("[^\n]+") do
+    local t = line:sub(1, 1)
+    if t == "c" then
+      local id, k, p, st, tg = line:match("^c(%d+) (%d+) (%d+) (%d+) (%d+)")
+      if id then rec[tonumber(id)] = { tonumber(k), tonumber(p), tonumber(st), tonumber(tg) } end
+    elseif t == "l" then
+      locked[tonumber(line:sub(2))] = true
+    elseif t == "g" then
+      local id, c = line:match("^g(%d+) (%-?%d+)")
+      if id then gums[tonumber(id)] = tonumber(c) end
+    end
+  end
+  CH.rec, CH.locked, CH.gums, CH.ver = rec, locked, gums, ver
+  -- log-only: what the menu received (a short count here would mean the dvar string was cut)
+  local nr, nl, ng = 0, 0, 0
+  for _ in pairs(rec) do nr = nr + 1 end
+  for _ in pairs(locked) do nl = nl + 1 end
+  for _ in pairs(gums) do ng = ng + 1 end
+  L("challenge state " .. ver .. ": " .. #s .. " bytes, " .. nr .. " challenges, " .. nl .. " locked, " .. ng .. " gums")
+end
+local function chRecord(id)
+  chSync()
+  local r = CH.rec[tonumber(id) or -1]
+  if not r then return nil end
+  return { id = tostring(tonumber(id)), kind = r[1], status = r[3], numCompletions = r[3] == 3 and 1 or 0,
+    progress = { default = r[2], default_target = r[4] } }
+end
+-- table -> the wrapper installed in it; a table whose function is no longer ours is wrapped again
+local chWrapped = setmetatable({}, { __mode = "k" })
+local function chNeedsWrap(T, k, what)
+  if type(T) ~= "table" or type(T[k]) ~= "function" or T[k] == chWrapped[T] then return false end
+  if chWrapped[T] then L(what .. " was replaced; wrapped again") end
+  return true
+end
+-- log-only: what the menus ask for (first calls, then every power of ten)
+local probeN = {}
+local function probe(name, id, res)
+  local n = (probeN[name] or 0) + 1
+  probeN[name] = n
+  if n <= 3 or n == 10 or n == 100 or n == 1000 or n == 10000 then
+    L(name .. " #" .. n .. ": " .. tostring(id) .. " (" .. type(id) .. ") -> " .. tostring(res))
+  end
+end
+local function localChallenges()
+  pcall(function()
+    local OC = rawget(_G, "OnlineChallenges")
+    local kRec, kDef, kSt, kBatch, kKind = H("31eee6570ef4bb8b"), H("c077167a1140d536"), H("7f76b36d35a1a81d"), H("51c3622c9015185a"), H("45aff5ca0a9ffc57")
+    if not chNeedsWrap(OC, kRec, "challenge progress") then return end
+    local oRec, oDef, oSt, oBatch, oKind = OC[kRec], OC[kDef], OC[kSt], OC[kBatch], OC[kKind]
+    OC[kRec] = function(c, id, ...)
+      local r = chRecord(id)
+      probe("challenge record", id, r and r.status)
+      if r then return r end
+      return oRec(c, id, ...)
+    end
+    chWrapped[OC] = OC[kRec]
+    if type(oDef) == "function" then
+      OC[kDef] = function(c, id, ...)
+        chSync()
+        local r = CH.rec[tonumber(id) or -1]
+        if r then return r[2] end
+        return oDef(c, id, ...)
+      end
+    end
+    if type(oSt) == "function" then
+      OC[kSt] = function(c, id, ...)
+        chSync()
+        local r = CH.rec[tonumber(id) or -1]
+        probe("challenge status", id, r and r[3])
+        if r then return r[3] end
+        return oSt(c, id, ...)
+      end
+    end
+    if type(oBatch) == "function" then
+      OC[kBatch] = function(c, ids, ...)
+        local res = oBatch(c, ids, ...)
+        if type(ids) == "table" then
+          for _, id in pairs(ids) do
+            local r = chRecord(id)
+            if r then res = res or {}; res[r.id] = r end
+          end
+        end
+        return res
+      end
+    end
+    if type(oKind) == "function" then
+      OC[kKind] = function(c, kind, ...)
+        local res = oKind(c, kind, ...)
+        chSync()
+        for id, r in pairs(CH.rec) do
+          if r[1] == tonumber(kind) then res = res or {}; res[tostring(id)] = chRecord(id) end
+        end
+        return res
+      end
+    end
+    L("challenge progress read locally")
+  end)
+  pcall(function()
+    local LT = rawget(_G, "LOOT")
+    local kOwned, kCount = H("33568d3533d63f69"), H("50a99e04e868c330")
+    if not chNeedsWrap(LT, kOwned, "loot ownership") then return end
+    local oOwned, oCount = LT[kOwned], LT[kCount]
+    LT[kOwned] = function(c, id, ...)
+      chSync()
+      local locked = CH.locked[tonumber(id) or -1]
+      probe("loot owned", id, not locked)
+      if locked then probe("loot owned (locked)", id, false); return false end
+      return oOwned(c, id, ...)
+    end
+    chWrapped[LT] = LT[kOwned]
+    if type(oCount) == "function" then
+      LT[kCount] = function(c, id, ...)
+        chSync()
+        probe("loot count", id, CH.locked[tonumber(id) or -1] and 0)
+        if CH.locked[tonumber(id) or -1] then return 0 end
+        return oCount(c, id, ...)
+      end
+    end
+    L("challenge rewards owned only when earned")
+  end)
+  pcall(function()
+    local LO = rawget(_G, "Loot")
+    local k = H("0b7d304f1f31158e")
+    if not chNeedsWrap(LO, k, "loot item count") then return end
+    local o = LO[k]
+    LO[k] = function(c, id, ...)
+      chSync()
+      local n = tonumber(id) or -1
+      probe("loot item count", id, CH.gums[n] or (CH.locked[n] and 0))
+      if CH.gums[n] then return CH.gums[n] end
+      if CH.locked[n] then return 0 end
+      return o(c, id, ...)
+    end
+    chWrapped[LO] = LO[k]
+    L("GobbleGum counts read locally")
+  end)
+end
+
+local crWrapped = setmetatable({}, { __mode = "k" })
+local function localCombatRecord()
+  local ok, e = pcall(function()
+    local CR, S = rawget(_G, "CombatRecordStats"), rawget(_G, "Stats")
+    if type(CR) ~= "table" or type(S) ~= "table" or crWrapped[CR] then return end
+    local kFetch, kState, kStatus = H("3fdb272a1dd67630"), H("bfbdb3ce196558d6"), H("64371ef0d96f5762")
+    local orig = CR[kFetch]
+    if type(orig) ~= "function" or type(S[kStatus]) ~= "function" then return end
+    crWrapped[CR] = true
+    CR[kFetch] = function(menu, c, mode, scope, a4, a5, a6, a7)
+      if S[kStatus](c, mode, scope, a6, a7) == 3 then
+        CR[kState](c, 3)
+        -- the tab fills its panels for the current mode (_DataSources[#e7c7727daf3ffe34][#7273b3efa87c2905], RECORDS
+        -- proto 55); online the mode switch and the fetch keep it in step, the local answer sets it here
+        pcall(function()
+          rawget(_G, "_DataSources")[H("e7c7727daf3ffe34")][H("7273b3efa87c2905")]:SetValue(c, mode)
+        end)
+        return true
+      end
+      return orig(menu, c, mode, scope, a4, a5, a6, a7)
+    end
+    L("combat record read locally")
+  end)
+  if not ok then L("combat record wrap err " .. tostring(e)) end
+end
+
+-- Settings > Debug Options: the local progression switches (version.dll challenges.c reads their dvars and keeps
+-- players\progression.cfg in step). The options framework (OPTIONS, file_22be0eb3af197100) builds the page every time
+-- it opens: the section list from OPTIONS#7bf7f57679e8d050(tab, c, idx) (proto 357: page bundle -> sections ->
+-- groups -> {settingBundle = option id}) and each option from OPTIONS#9f6c4b08602983fb(id, c) /
+-- #e7686f7a9907efd8(id) (protos 365 / 364: the option's scriptbundle merged with OPTIONS_DATA). The debug tab's
+-- visibility is OPTIONS#48ae2d737a67eea6. Our options are served for our own ids; labels, descriptions and choice
+-- labels may be plain strings; Toggle / Dropdown values are 1-based choice indexes, read with `value(c)` and written
+-- with `action(c, index)`. The stock "Unlock All Items" (option 3f58d23122dd68ae, dvar unlockAllItems) is left out:
+-- nothing in this build reads that dvar. Field keys are FNV-1a of the names (id, settingBundle, Type, name,
+-- description, labels, value, action, defaultOptionValue, optionsList, auto_id).
+local DBG_OPTS = {
+  { id = "5a6d0000000000a1", kind = "toggle", dv = "890bdbcdc0a1091c", name = "Unlock Everything",
+    desc = "Every camo, calling card, reticle, blueprint and GobbleGum unlocked (Saturn's behavior). Off: each switch below decides." },
+  { id = "5a6d0000000000a2", kind = "toggle", dv = "32505ff5f2194656", name = "Unlock Camos",
+    desc = "All camos and weapon mastery badges. Off: earn them through the Zombies camo challenges." },
+  { id = "5a6d0000000000a3", kind = "toggle", dv = "c78566f4e820a79c", name = "Unlock Calling Cards",
+    desc = "All Zombies calling cards. Off: earn them through their challenges." },
+  { id = "5a6d0000000000a4", kind = "toggle", dv = "f8523b067c4e3f14", name = "Unlock Reticles",
+    desc = "All reticles. Off: earn them with aiming-down-sights kills." },
+  { id = "5a6d0000000000a5", kind = "toggle", dv = "286d0036956508a1", name = "Unlock Blueprints",
+    desc = "All weapon blueprints. Most are store or battle pass items that cannot be earned in Zombies." },
+  { id = "5a6d0000000000a6", kind = "toggle", dv = "9fab694ee3b3dac5", name = "Unlock GobbleGums",
+    desc = "99 of every GobbleGum. Off: gums are used up and earned over round time." },
+  { id = "5a6d0000000000a7", kind = "gumset", dv = "de6bae2dda1e3534", name = "GobbleGum Count",
+    desc = "Set every GobbleGum to this amount.", values = { "-", "0", "1", "3", "5", "10", "25", "50", "99" } },
+  { id = "5a6d0000000000a8", kind = "list", dv = "82767ec4659c223d", name = "GobbleGum Earn Rate",
+    desc = "Minutes of round time per earned GobbleGum (online is 15).", values = { "1", "5", "10", "15", "20", "30", "45", "60" },
+    suffix = " min" },
+}
+local DEAD_UNLOCK_ALL = "3f58d23122dd68ae"
+local OK = { id = "08b72e07b55c3ac0", sb = "7228576e3216368b", type = "a79439ef7bfa9c2d", name = "c4bcadba8e631b86",
+  desc = "0cc44970c8397929", labels = "4bc513f856980a8a", value = "7ce4fd9430e80cea", action = "6568640b035a56df",
+  def = "1230e315819fab00", list = "de7843f98867b161", autoId = "488ca93aa60dc466" }
+local gumSetSerial, gumSetLast = 0, 1
+local function autoXHash(t)
+  local X = rawget(_G, "XHash")
+  if type(X) == "table" and X.SetAutoXHashMetatable then return X.SetAutoXHashMetatable(t, 0) or t end
+  return t
+end
+local function dbgOptionData(o)
+  local t, id = {}, H(o.id, 3)
+  t[H(OK.id)] = id; t[H(OK.sb)] = id; t[H(OK.name)] = o.name; t[H(OK.desc)] = o.desc; t[H(OK.def)] = 1
+  if o.kind == "toggle" then
+    t[H(OK.type)] = "ToggleButton"; t[H(OK.labels)] = { "Off", "On" }
+    t[H(OK.value)] = function(c) return getDvar(o.dv) == "1" and 2 or 1 end
+    t[H(OK.action)] = function(c, v) setDvar(o.dv, v == 2 and "1" or "0") end
+  else
+    local lab = {}
+    for i, s in ipairs(o.values) do lab[i] = s .. ((o.suffix and s ~= "-") and o.suffix or "") end
+    t[H(OK.type)] = "Dropdown"; t[H(OK.labels)] = lab
+    if o.kind == "gumset" then
+      -- a command, not a stored value: "<count>:<serial>" so picking the same count again applies again
+      t[H(OK.value)] = function(c) return gumSetLast end
+      t[H(OK.action)] = function(c, v)
+        gumSetLast = v
+        if v > 1 then gumSetSerial = gumSetSerial + 1; setDvar(o.dv, o.values[v] .. ":" .. gumSetSerial) end
+      end
+    else
+      t[H(OK.value)] = function(c)
+        local cur = getDvar(o.dv)
+        for i, s in ipairs(o.values) do if s == cur then return i end end
+        return 1
+      end
+      t[H(OK.action)] = function(c, v) setDvar(o.dv, o.values[v] or o.values[1]) end
+    end
+  end
+  return autoXHash(t)
+end
+local dbgById, dbgHooks = nil, {}
+local function hookDebugOptions()
+  local ok, e = pcall(function()
+    local O = rawget(_G, "OPTIONS")
+    if type(O) ~= "table" or type(O.TabIds) ~= "table" or O.TabIds.DEBUG == nil then return end
+    if not dbgById then
+      dbgById = {}
+      for _, o in ipairs(DBG_OPTS) do dbgById[H(o.id, 3)] = o end
+    end
+    -- the module reassigns every function when it runs again, so compare identity instead of a done flag
+    local function wrap(hex, make)
+      local k = H(hex); local cur = O[k]
+      if type(cur) ~= "function" or cur == dbgHooks[hex] then return end
+      dbgHooks[hex] = make(cur); O[k] = dbgHooks[hex]
+    end
+    wrap("48ae2d737a67eea6", function() return function() return true end end)
+    wrap("e7686f7a9907efd8", function(orig) return function(sb, ...)
+      local o = sb ~= nil and dbgById[sb]
+      if o then return dbgOptionData(o) end
+      return orig(sb, ...)
+    end end)
+    wrap("9f6c4b08602983fb", function(orig) return function(sb, c, ...)
+      local o = sb ~= nil and dbgById[sb]
+      if o then return dbgOptionData(o) end
+      return orig(sb, c, ...)
+    end end)
+    wrap("7bf7f57679e8d050", function(orig) return function(tab, c, idx, ...)
+      if not (type(tab) == "table" and tab[H(OK.id)] == O.TabIds.DEBUG) then return orig(tab, c, idx, ...) end
+      local okS, secs = pcall(function()
+        local stock = orig(tab, c)
+        local s1 = stock and stock[1]
+        local g1 = s1 and s1[H(OK.list)] and s1[H(OK.list)][1]
+        local items = {}
+        for _, o in ipairs(DBG_OPTS) do items[#items + 1] = autoXHash({ [H(OK.sb)] = H(o.id, 3) }) end
+        local dead = tostring(H(DEAD_UNLOCK_ALL, 3))
+        if g1 then
+          for _, it in ipairs(g1[H(OK.list)] or {}) do
+            local sb = it[H(OK.sb)]
+            if tostring(sb) ~= dead then items[#items + 1] = autoXHash({ [H(OK.sb)] = sb }) end
+          end
+        end
+        local group = autoXHash({ [H(OK.name)] = g1 and g1[H(OK.name)], [H(OK.list)] = items })
+        return { autoXHash({ [H(OK.name)] = s1 and s1[H(OK.name)], [H(OK.autoId)] = (s1 and s1[H(OK.autoId)]) or "debug",
+          [H(OK.list)] = { group } }) }
+      end)
+      if not okS then L("debug options err " .. tostring(secs)); return orig(tab, c, idx, ...) end
+      if idx then return secs[idx] and secs[idx][H(OK.list)] end
+      return secs
+    end end)
+  end)
+  if not ok then L("debug options hook err " .. tostring(e)) end
+end
+local OPTIONS_MENUS = { [tostring(H("62fef28ef5004504"))] = true, [tostring(H("8b6bb2344d54f08f"))] = true }
+
+local lobbyWrapped = false
+local function wrapLobbyBuild()
+  if lobbyWrapped then return end
+  local ok, e = pcall(function()
+    local MB = rawget(_G, "MenuBuilder"); if type(MB) ~= "table" then return end
+    local orig = MB.BuildRegisteredType; if type(orig) ~= "function" then return end
+    local lobbyKey = tostring(H("5581b8d8a3324627"))
+    lobbyWrapped = true
+    MB.BuildRegisteredType = function(t, data, ...)
+      -- OPTIONS is loaded with plain require (not requirexhash): hook it when the settings menu is built
+      if OPTIONS_MENUS[tostring(t)] then hookDebugOptions() end
+      local m = orig(t, data, ...)
+      if goCmd and m and tostring(t) == lobbyKey then
+        local okT, eT = pcall(addStartTile, m, (data and data.controllerIndex) or 0)
+        if not okT then L("start tile err " .. tostring(eT)) end
+      end
+      return m
+    end
+  end)
+  if not ok then L("lobby wrap err " .. tostring(e)) end
+end
+
+local ok, err = pcall(function()
+  local orig = origRequire
+  local k1, k2 = tostring(H(ZMH)), tostring(H(ZMMAPS))
+  rawset(_G, "requirexhash", function(h, ...)
+    wrapNav()
+    forceSaveAndQuit()
+    local t = tostring(h)
+    if t == k1 then register(ZMH, modesData); return true end
+    if t == k2 then register(ZMMAPS, mapsData); return true end
+    local r1, r2, r3 = orig(h, ...)
+    forceSaveAndQuit()
+    guardGobbleInit()
+    offlineTextEntry()
+    bonusAugmentSlot()
+    localProgressionXP()
+    watchRankUps()
+    localUtcTime()
+    localChallenges()
+    localCombatRecord()
+    wrapLobbyBuild()
+    hookDebugOptions()
+    return r1, r2, r3
+  end)
+end)
+L("requirexhash hook ok=" .. tostring(ok) .. " err=" .. tostring(err))
+hookDebugOptions()
+
+end
+local __ld = loadstring or load
+local __f = assert(__ld(__ORIG, "=ui/LUIFPSCounter.lua"))
+return __f(unpack(__ARGS))
