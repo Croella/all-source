@@ -1,0 +1,54 @@
+
+void writememory()
+{
+	const char* addressStr = Scr_GetString(0, SCRIPTINSTANCE_SERVER);
+	const char* bytesStr = Scr_GetString(1, SCRIPTINSTANCE_SERVER);
+
+	void* address = (void*)strtoull(addressStr, NULL, 16);
+
+	size_t bytesLen = strlen(bytesStr) / 4;
+	unsigned char* bytes = (unsigned char*)malloc(bytesLen);
+	hexStringToBytes(bytesStr, bytes, &bytesLen);
+
+	DWORD oldProtect;
+	if (!VirtualProtect(address, bytesLen, PAGE_EXECUTE_READWRITE, &oldProtect)) {
+		printf("Failed to change memory protection.\n");
+		free(bytes);
+		Scr_AddInt(0, SCRIPTINSTANCE_SERVER);
+		return;
+	}
+
+	memcpy(address, bytes, bytesLen);
+
+	DWORD dummy;
+	VirtualProtect(address, bytesLen, oldProtect, &dummy);
+	free(bytes);
+	Scr_AddInt(1, SCRIPTINSTANCE_SERVER);
+}
+
+void writestring()
+{
+	const char* addressStr = Scr_GetString(0, SCRIPTINSTANCE_SERVER);
+	std::string string = Scr_GetString(1, SCRIPTINSTANCE_SERVER);
+
+	void* address = (void*)strtoull(addressStr, NULL, 16);
+	int stringLen = string.length() + 1;
+
+	char* cstr = new char[stringLen];
+	strcpy(cstr, string.c_str());
+
+	cstr += '\x0';
+
+	DWORD oldProtect;
+	if (!VirtualProtect(address, stringLen, PAGE_EXECUTE_READWRITE, &oldProtect)) {
+		OutputDebugStringA("Failed to change memory protection.\n");
+		Scr_AddInt(0, SCRIPTINSTANCE_SERVER);
+		return;
+	}
+
+	strcpy((char*)address, cstr);
+
+	DWORD dummy;
+	VirtualProtect(address, stringLen, oldProtect, &dummy);
+	Scr_AddInt(1, SCRIPTINSTANCE_SERVER);
+}

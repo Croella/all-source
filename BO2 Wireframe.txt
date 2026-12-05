@@ -1,0 +1,254 @@
+#pragma region weaponwireframe
+    std::unordered_map<std::string, std::vector<WireframeMatOverride>> wireframeOverrides;
+    std::unordered_map<std::string, ID3D11PixelShader*> compiledColorShaders;
+    std::unordered_map<std::string, vec3_t> cachedWireframeColors;
+
+    void SetWeaponWireframe(WeaponDef* weapondef, const std::string& weaponName, bool enable, D3D11_CULL_MODE cullMode, vec3_t color)
+    {
+        if (!weapondef || !weapondef->gunXModel)
+            return;
+
+        ID3D11PixelShader* colorPs = nullptr;
+        if (enable)
+        {
+            ID3D11Device* device = nullptr;
+            for (int m = 0; m < 16 && !device; ++m)
+            {
+                XModel* model = weapondef->gunXModel[m];
+                if (!model || !model->materialHandles) continue;
+                for (int i = 0; i < model->numsurfs && !device; ++i)
+                {
+                    Material* mat = model->materialHandles[i];
+                    if (!mat || !mat->stateBitsTable) continue;
+                    for (int s = 0; s < mat->stateBitsCount && !device; ++s)
+                    {
+                        if (mat->stateBitsTable[s].rasterizerState)
+                            mat->stateBitsTable[s].rasterizerState->GetDevice(&device);
+                    }
+                }
+            }
+
+            if (device)
+            {
+                char src[128];
+                snprintf(src, sizeof src, "float4 main():SV_Target{return float4(%f,%f,%f,1);}", color.x, color.y, color.z);
+                ID3DBlob* blob = nullptr;
+                ID3DBlob* errs = nullptr;
+                if (SUCCEEDED(D3DCompile(src, strlen(src), nullptr, nullptr, nullptr, "main", "ps_5_0", 0, 0, &blob, &errs)))
+                {
+                    device->CreatePixelShader(blob->GetBufferPointer(), blob->GetBufferSize(), nullptr, &colorPs);
+                    blob->Release();
+                }
+                if (errs) errs->Release();
+                device->Release();
+            }
+
+            if (colorPs)
+            {
+                auto existing = compiledColorShaders.find(weaponName);
+                if (existing != compiledColorShaders.end()) { existing->second->Release(); compiledColorShaders.erase(existing); }
+                compiledColorShaders[weaponName] = colorPs;
+                cachedWireframeColors[weaponName] = color;
+            }
+        }
+
+        // Wireframe (rasterizer fill mode) always applies below regardless of
+        // whether a fresh color shader compiled this call -- fall back to a
+        // previously compiled one so re-toggling doesn't silently no-op just
+        // because no material had a live device to probe this time around.
+        ID3D11PixelShader* activeColorPs = colorPs;
+        if (enable && !activeColorPs)
+        {
+            auto it = compiledColorShaders.find(weaponName);
+            if (it != compiledColorShaders.end())
+                activeColorPs = it->second;
+        }
+
+        auto& overrides = wireframeOverrides[weaponName];
+
+        for (int m = 0; m < 16; ++m)
+        {
+            XModel* model = weapondef->gunXModel[m];
+            if (!model || !model->materialHandles)
+                continue;
+
+            for (int i = 0; i < model->numsurfs; ++i)
+            {
+                Material* mat = model->materialHandles[i];
+                if (!mat)
+                    continue;
+
+                auto slotIt = std::find_if(overrides.begin(), overrides.end(), [&](const WireframeMatOverride& o) {
+                    return o.mat == mat;
+                });
+
+                if (!enable)
+                {
+                    if (slotIt == overrides.end())
+                        continue;
+
+                    // Restore this Material's original stateBitsTable/techniqueSet
+                    // pointers, then free everything we cloned for it. The Material
+                    // object itself was never swapped out, so nothing else needs
+                    // to change.
+                    mat->stateBitsTable = slotIt->origStateBitsTable;
+                    mat->techniqueSet   = slotIt->origTechSet;
+
+                    if (slotIt->clonedStateBits)
+                    {
+                        for (int s = 0; s < slotIt->stateBitsCount; ++s)
+                        {
+                            GfxStateBits& gsb = slotIt->clonedStateBits[s];
+                            if (gsb.blendState)        gsb.blendState->Release();
+                            if (gsb.depthStencilState) gsb.depthStencilState->Release();
+                            if (gsb.rasterizerState)   gsb.rasterizerState->Release();
+                        }
+                        delete[] slotIt->clonedStateBits;
+                    }
+                    delete slotIt->ownedTechSet;
+                    for (auto* tc : slotIt->ownedTechs)    free(tc);
+                    for (auto* w  : slotIt->ownedWrappers) delete w;
+
+                    overrides.erase(slotIt);
+                    continue;
+                }
+
+                if (slotIt != overrides.end())
+                {
+                    // Already overridden -- just repoint the existing wrappers
+                    // at the freshly compiled color shader instead of rebuilding
+                    // the clone (and instead of leaving them dangling on the
+                    // shader we just Release()'d above). If no color shader is
+                    // available this call, leave the wrappers pointed at
+                    // whatever they already had -- rasterizer wireframe below
+                    // was already applied and stays that way.
+                    if (activeColorPs)
+                        for (auto* w : slotIt->ownedWrappers)
+                            w->prog.ps = activeColorPs;
+                    continue;
+                }
+
+                if (!mat->techniqueSet || !mat->stateBitsTable || !mat->stateBitsCount)
+                    continue;
+
+                WireframeMatOverride ov{};
+                ov.mat               = mat;
+                ov.origStateBitsTable = mat->stateBitsTable;
+                ov.stateBitsCount    = mat->stateBitsCount;
+                ov.origTechSet       = mat->techniqueSet;
+
+                // Clone the state-bits table with our own COM references so the
+                // rasterizer swap below only touches this clone -- the shared
+                // table (and everything else that reads it) is left alone.
+                ov.clonedStateBits = new GfxStateBits[ov.stateBitsCount];
+                memcpy(ov.clonedStateBits, mat->stateBitsTable, ov.stateBitsCount * sizeof(GfxStateBits));
+                for (int s = 0; s < ov.stateBitsCount; ++s)
+                {
+                    if (ov.clonedStateBits[s].blendState)        ov.clonedStateBits[s].blendState->AddRef();
+                    if (ov.clonedStateBits[s].depthStencilState) ov.clonedStateBits[s].depthStencilState->AddRef();
+                    if (ov.clonedStateBits[s].rasterizerState)   ov.clonedStateBits[s].rasterizerState->AddRef();
+                }
+
+                // Rasterizer state (wireframe) -- mutate only the clone's table.
+                for (int s = 0; s < ov.stateBitsCount; ++s)
+                {
+                    ID3D11RasterizerState* rs = ov.clonedStateBits[s].rasterizerState;
+                    if (!rs) continue;
+
+                    D3D11_RASTERIZER_DESC desc;
+                    ID3D11Device* device = nullptr;
+                    ID3D11RasterizerState* newState = nullptr;
+
+                    rs->GetDesc(&desc);
+                    rs->GetDevice(&device);
+                    if (!device) continue;
+
+                    desc.FillMode = D3D11_FILL_WIREFRAME;
+                    desc.CullMode = cullMode;
+
+                    HRESULT hr = device->CreateRasterizerState(&desc, &newState);
+                    device->Release();
+
+                    if (SUCCEEDED(hr))
+                    {
+                        rs->Release();
+                        ov.clonedStateBits[s].rasterizerState = newState;
+                    }
+                }
+
+                // Give this Material its own private table -- its pointer
+                // identity in model->materialHandles[i] never changes, only
+                // this field on the same object gets redirected.
+                mat->stateBitsTable = ov.clonedStateBits;
+
+                // Pixel shader -- per-slot techniqueSet copy, assigned onto the
+                // same Material object (identity preserved) rather than a clone.
+                ov.ownedTechSet = new MaterialTechniqueSet(*ov.origTechSet);
+
+                for (int t = 0; t < 36; ++t)
+                {
+                    unsigned char stateIdx = (unsigned char)mat->stateBitsEntry[t];
+                    if (stateIdx < ov.stateBitsCount)
+                    {
+                        GfxStateBits& bits = ov.clonedStateBits[stateIdx];
+                        if (bits.blendState)
+                        {
+                            D3D11_BLEND_DESC bd{};
+                            bits.blendState->GetDesc(&bd);
+                            if (bd.RenderTarget[0].DestBlend == D3D11_BLEND_ONE) continue;
+                        }
+                        if (bits.depthStencilState)
+                        {
+                            D3D11_DEPTH_STENCIL_DESC dsd{};
+                            bits.depthStencilState->GetDesc(&dsd);
+                            if (!dsd.DepthEnable) continue;
+                        }
+                    }
+
+                    MaterialTechnique* origTech = ov.origTechSet->techniques[t];
+                    if (!origTech || !origTech->passCount) continue;
+
+                    size_t techSz = offsetof(MaterialTechnique, passArray)
+                                  + origTech->passCount * sizeof(MaterialPass);
+                    auto* techCopy = static_cast<MaterialTechnique*>(malloc(techSz));
+                    if (!techCopy) continue;
+                    memcpy(techCopy, origTech, techSz);
+
+                    bool anyOverridden = false;
+                    for (int p = 0; p < techCopy->passCount; ++p)
+                    {
+                        if (!techCopy->passArray[p].pixelShader) continue;
+                        auto* w = new MaterialPixelShader(*techCopy->passArray[p].pixelShader);
+                        if (activeColorPs)
+                            w->prog.ps = activeColorPs;
+                        ov.ownedWrappers.push_back(w);
+                        techCopy->passArray[p].pixelShader = w;
+                        anyOverridden = true;
+                    }
+
+                    if (anyOverridden)
+                    {
+                        ov.ownedTechSet->techniques[t] = techCopy;
+                        ov.ownedTechs.push_back(techCopy);
+                    }
+                    else
+                    {
+                        free(techCopy);
+                    }
+                }
+
+                mat->techniqueSet = ov.ownedTechSet;
+
+                overrides.push_back(std::move(ov));
+            }
+        }
+
+        if (!enable)
+        {
+            auto shaderIt = compiledColorShaders.find(weaponName);
+            if (shaderIt != compiledColorShaders.end()) { shaderIt->second->Release(); compiledColorShaders.erase(shaderIt); }
+            cachedWireframeColors.erase(weaponName);
+            wireframeOverrides.erase(weaponName);
+        }
+    }
+#pragma endregion
