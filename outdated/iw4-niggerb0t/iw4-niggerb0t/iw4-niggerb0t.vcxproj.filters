@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="DllMain.cpp" />
+    <ClCompile Include="Core\Hooks.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\MainGUI.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\Win32\imgui_impl_win32.cpp">
+      <Filter>ImGui\Win32</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_draw.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_widgets.cpp">
+      <Filter>ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\DX9\imgui_impl_dx9.cpp">
+      <Filter>ImGui\DX9</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Scheduler\Scheduler.cpp">
+      <Filter>Core\Scheduler</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Exploits\Exploits.cpp">
+      <Filter>Core\Exploits</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Autowall\Autowall.cpp">
+      <Filter>Core\Autowall</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Mathematics\Mathematics.cpp">
+      <Filter>Core\Mathematics</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Aimbot\Aimbot.cpp">
+      <Filter>Core\Aimbot</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\AntiAim\AntiAim.cpp">
+      <Filter>Core\AntiAim</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Drawing\Drawing.cpp">
+      <Filter>Core\Drawing</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Packets\Packets.cpp">
+      <Filter>Core\Packets</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Removals\Removals.cpp">
+      <Filter>Core\Removals</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\TargetList\TargetList.cpp">
+      <Filter>Core\TargetList</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Host\Host.cpp">
+      <Filter>Core\Host</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Lagometer\Lagometer.cpp">
+      <Filter>Core\Lagometer</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Chams\Chams.cpp">
+      <Filter>Core\Chams</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\KillFeed\KillFeed.cpp">
+      <Filter>Core\KillFeed</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Sounds\Sounds.cpp">
+      <Filter>Core\Sounds</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\ImportProtections\ImportProtections.cpp">
+      <Filter>Core\ImportProtections</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\License\License.cpp">
+      <Filter>Core\License</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Stats\Stats.cpp">
+      <Filter>Core\Stats</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Configs\Configs.cpp">
+      <Filter>Core\Configs</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Steam\Steam.cpp">
+      <Filter>Core\Steam</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\BlackList\Blacklist.cpp">
+      <Filter>Core\Blacklist</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\ShitList\Shitlist.cpp">
+      <Filter>Core\Shitlist</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\Materials\Materials.cpp">
+      <Filter>Core\Materials</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\RCE\RCE.cpp">
+      <Filter>Core\RCE</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="StdAfx.hpp" />
+    <ClInclude Include="Core\Hooks.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\MainGUI.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\Fonts\Bank_Gothic_Pro_Bold.hpp">
+      <Filter>ImGui\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\Fonts\Bank_Gothic_Pro_Light.hpp">
+      <Filter>ImGui\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\Fonts\Bank_Gothic_Pro_Medium.hpp">
+      <Filter>ImGui\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\Fonts\Eurostile_Bold.hpp">
+      <Filter>ImGui\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\Fonts\Eurostile_Extended.hpp">
+      <Filter>ImGui\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\Fonts\Eurostile_Regular.hpp">
+      <Filter>ImGui\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\Win32\imgui_impl_win32.h">
+      <Filter>ImGui\Win32</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\STB\imstb_rectpack.h">
+      <Filter>ImGui\STB</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\STB\imstb_textedit.h">
+      <Filter>ImGui\STB</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\STB\imstb_truetype.h">
+      <Filter>ImGui\STB</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imconfig.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_internal.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_memory_editor.h">
+      <Filter>ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\DX9\imgui_impl_dx9.h">
+      <Filter>ImGui\DX9</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\Fonts\Tahoma.hpp">
+      <Filter>ImGui\Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Scheduler\Scheduler.h">
+      <Filter>Core\Scheduler</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Exploits\Exploits.h">
+      <Filter>Core\Exploits</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Autowall\Autowall.h">
+      <Filter>Core\Autowall</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Mathematics\Mathematics.h">
+      <Filter>Core\Mathematics</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Aimbot\Aimbot.h">
+      <Filter>Core\Aimbot</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\AntiAim\AntiAim.h">
+      <Filter>Core\AntiAim</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Drawing\Drawing.h">
+      <Filter>Core\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Packets\Packets.h">
+      <Filter>Core\Packets</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Removals\Removals.h">
+      <Filter>Core\Removals</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\TargetList\TargetList.h">
+      <Filter>Core\TargetList</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Host\Host.h">
+      <Filter>Core\Host</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Lagometer\Lagometer.h">
+      <Filter>Core\Lagometer</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Chams\Chams.h">
+      <Filter>Core\Chams</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\KillFeed\KillFeed.h">
+      <Filter>Core\KillFeed</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Sounds\Sounds.h">
+      <Filter>Core\Sounds</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Engine\Engine.hpp">
+      <Filter>Core\Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\ImportProtections\ImportProtections.h">
+      <Filter>Core\ImportProtections</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Engine\Notification.hpp">
+      <Filter>Core\Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\License\License.h">
+      <Filter>Core\License</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Engine\Notifications\fa_solid_900.h">
+      <Filter>Core\Engine\Notifications</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Engine\Notifications\font_awesome_5.h">
+      <Filter>Core\Engine\Notifications</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Engine\Notifications\imgui_notify.h">
+      <Filter>Core\Engine\Notifications</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Stats\Stats.h">
+      <Filter>Core\Stats</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Configs\Configs.h">
+      <Filter>Core\Configs</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Steam\Steam.h">
+      <Filter>Core\Steam</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\BlackList\Blacklist.h">
+      <Filter>Core\Blacklist</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\ShitList\Shitlist.h">
+      <Filter>Core\Shitlist</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Materials\Materials.h">
+      <Filter>Core\Materials</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\RCE\RCE.h">
+      <Filter>Core\RCE</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Core">
+      <UniqueIdentifier>{888a76ec-f603-469c-a849-fe60602ec71d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Engine">
+      <UniqueIdentifier>{27d58e1d-d24c-4bd2-8f04-08c0eb63a94d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ImGui">
+      <UniqueIdentifier>{44ea2def-df88-4c6b-8241-f8ad0d3df089}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ImGui\DX9">
+      <UniqueIdentifier>{4e853f41-3d53-4e2b-90c3-42ebe1dab38f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ImGui\Fonts">
+      <UniqueIdentifier>{a863a05a-a973-4752-ae81-06829f08b61f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ImGui\STB">
+      <UniqueIdentifier>{59ae7099-ba30-4a80-b70c-15dcb72cf730}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ImGui\Win32">
+      <UniqueIdentifier>{f9b8d919-3ba2-400e-a76e-7e5f0c7a2f84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Scheduler">
+      <UniqueIdentifier>{7292caa4-141f-4a8a-ba44-07d5100ddfc8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Exploits">
+      <UniqueIdentifier>{1750523c-837a-4cd2-aeab-8db9aaaf5266}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\License">
+      <UniqueIdentifier>{a1230e10-8fc1-4ba3-98e5-fc3423638f8f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Autowall">
+      <UniqueIdentifier>{d66784eb-991a-4a86-9792-392f61bb8902}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Mathematics">
+      <UniqueIdentifier>{7a901bb6-ed9e-461b-a67f-f227466c9c0f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Aimbot">
+      <UniqueIdentifier>{05462ba9-8ab4-4959-8834-218ab10fc658}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\AntiAim">
+      <UniqueIdentifier>{01a0dd13-296d-4d94-b478-d20afa648e7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Drawing">
+      <UniqueIdentifier>{5df90e49-5c53-4a9d-9983-0a12baea0d5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Packets">
+      <UniqueIdentifier>{8a790df7-3a6d-47ea-87c1-daa9b15de2ca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Removals">
+      <UniqueIdentifier>{358d9d3d-7a8d-49a1-bb0b-789311386287}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\TargetList">
+      <UniqueIdentifier>{5ac95dfe-fd58-4e55-9383-d235505bbbca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Host">
+      <UniqueIdentifier>{b1f1ab39-3902-4014-a5e5-12d3d1f2d3b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Lagometer">
+      <UniqueIdentifier>{cdfc9ad2-f142-42df-bc31-8d456351a547}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Chams">
+      <UniqueIdentifier>{24648a48-527f-4ccf-8ee1-f673bea6a605}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\KillFeed">
+      <UniqueIdentifier>{11996998-ba0e-4079-b55a-739d9edfffe4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Sounds">
+      <UniqueIdentifier>{58cf8a40-be60-4eaf-a3ee-954b895e363c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\ImportProtections">
+      <UniqueIdentifier>{6656a067-1928-4e1f-b51f-d709798ba960}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Engine\Notifications">
+      <UniqueIdentifier>{d3aaa50a-3fd3-4d6d-a246-499530cca655}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Stats">
+      <UniqueIdentifier>{8db9de8a-016e-4cd0-9fae-3d97cc109f55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Configs">
+      <UniqueIdentifier>{61131cab-7da9-454a-bccb-05493629c18f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Steam">
+      <UniqueIdentifier>{23f9878b-92eb-46b3-8998-2ac8deb7d527}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Materials">
+      <UniqueIdentifier>{a7840829-baa6-4d25-a84d-50cdf1059f16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\RCE">
+      <UniqueIdentifier>{51f9abb7-322f-4c6d-bf44-3fcd85c3cdd2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Blacklist">
+      <UniqueIdentifier>{7b937853-27b4-4363-ba7a-81b62b0c95c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Shitlist">
+      <UniqueIdentifier>{e54660d3-7296-44db-87af-922827bbc573}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

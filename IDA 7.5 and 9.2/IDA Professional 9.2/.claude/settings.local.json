@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(E:/RGH/IDA Professional 9.2/python3/python.exe:*)",
+      "Bash(where python:*)",
+      "Bash(\"E:/RGH/IDA Professional 9.2/idapyswitch.exe\")",
+      "Bash(C:/Python313/python.exe -m pip list)",
+      "Bash(curl -s http://localhost:11434/api/tags)",
+      "Bash(C:/Python313/python.exe:*)",
+      "Bash(grep -E \"^\\(src|idassist\\)$\")",
+      "Bash(python3:*)",
+      "Bash(find E:/RGH/IDAssist-1.5.0 -name \"*.py\" -type f -exec head -1 {} \\\\;)",
+      "Bash(grep -rn \": list\\\\[\\\\\\\\|: dict\\\\[\\\\\\\\|: tuple\\\\[\\\\\\\\|-> list\\\\[\\\\\\\\|-> dict\\\\[\\\\\\\\|-> tuple\\\\[\\\\\\\\|: set\\\\[\" --include=\"*.py\" -l)",
+      "Bash(xargs grep:*)",
+      "Bash(wc -l \"E:/Coding/arkg0d rte/mw2 arkg0d pack/research\"/*)",
+      "Bash(grep -v \".c$\")",
+      "Bash(grep -v \".log$\")",
+      "Bash(ls:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(where rgh:*)",
+      "Bash(rgh --version)",
+      "Bash(rgh mem:*)",
+      "Bash(rgh modules:*)",
+      "Bash(rgh ida:*)",
+      "Bash(rgh status:*)",
+      "Bash(rgh breakpoint:*)",
+      "Bash(rgh --help)",
+      "Bash(rgh debug:*)",
+      "Bash(E:/RGH/IDA Professional 9.2/ida.exe:*)",
+      "Read(//tmp/**)",
+      "Bash(git config:*)"
+    ]
+  }
+}
